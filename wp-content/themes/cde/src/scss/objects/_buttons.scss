@@ -1,0 +1,59 @@
+.btn {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  padding: 0 15px;
+  min-width: 189px;
+  font-weight: bold;
+  transition: 0.3s ease-in-out;
+  border: 1px solid transparent;
+  &--small {
+    height: 30px;
+    border-radius: 15px;
+    min-width: initial;
+  }
+  &--uppercase {
+    text-transform: uppercase;
+  }
+  &--outline-primary {
+    border: 1px solid $color-primary;
+    @include media('>small') {
+      &:hover {
+        background-color: $color-primary;
+        border-color: $color-primary;
+        color: $color-white;
+      }
+    }
+  }
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+    @include media('>small') {
+      &:hover {
+        background-color: transparent;
+        border-color: $color-primary;
+        color: $color-primary;
+      }
+    }
+  }
+  &--secondary {
+    background-color: $color-secondary;
+    color: $color-white;
+  }
+  &--white {
+    background-color: $color-white;
+    @include media('>small') {
+      &:hover {
+        background-color: transparent;
+        border-color: $color-white;
+        color: $color-white;
+      }
+    }
+  }
+}
+
+button {
+  @extend %font-roboto;
+}

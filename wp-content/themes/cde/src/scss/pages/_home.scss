@@ -1,0 +1,507 @@
+.home {
+  &__banner {
+    position: relative;
+    @include media('>small') {
+      &::after {
+        content: '';
+        width: 100%;
+        height: 100%;
+        background: url('./assets/img/elements/home/bg-banner-image.svg')
+          no-repeat left bottom;
+        position: absolute;
+        bottom: -139px;
+        right: -50%;
+        z-index: -1;
+      }
+    }
+    &__item {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      @include media('>small') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      &__text {
+        background: url('./assets/img/elements/home/bg-banner.svg') no-repeat;
+        background-position-y: bottom;
+        background-size: cover;
+        color: $color-white;
+        margin-top: -4px;
+        @include media('>small') {
+          background-position-y: top;
+          background-size: 100% 90%;
+          margin-top: initial;
+        }
+        &__wrapper {
+          margin-left: auto;
+          margin-top: 50px;
+          padding: 0 25px 35px;
+          @include media('>small') {
+            max-width: 365px;
+            margin-right: 114px;
+            padding: initial;
+          }
+        }
+        h2 {
+          font-size: 24px;
+          line-height: 28px;
+          @include media('>small') {
+            font-size: 32px;
+            line-height: 37px;
+          }
+        }
+        p {
+          display: none;
+          margin-top: 35px;
+          font-size: 16px;
+          line-height: 22px;
+          @include media('>small') {
+            display: block;
+          }
+        }
+        a {
+          margin-top: 28px;
+          color: $color-secondary;
+        }
+      }
+      &__image {
+        position: relative;
+        grid-row: 1;
+        @include media('>small') {
+          grid-row: initial;
+          &::before {
+            content: url('./assets/img/elements/home/balls.svg');
+            position: absolute;
+            left: -32px;
+            top: 68px;
+            z-index: 3;
+          }
+        }
+        img {
+          width: 100%;
+          height: 204px;
+          object-fit: cover;
+          position: relative;
+          z-index: 2;
+          @include media('>small') {
+            height: 488px;
+          }
+        }
+        &__video {
+          iframe {
+            width: 100%;
+            height: 204px;
+            @include media('>small') {
+              height: 488px;
+            }
+          }
+          // &::after {
+          //   content: '';
+          //   width: 100%;
+          //   height: 100%;
+          //   background-color: RGBA(0, 0, 0, 0.44);
+          //   position: absolute;
+          //   top: 0;
+          //   left: 0;
+          //   z-index: 2;
+          // }
+          // &__play {
+          //   background-color: $color-white;
+          //   border-radius: 50%;
+          //   height: 88px;
+          //   width: 88px;
+          //   display: flex;
+          //   align-items: center;
+          //   justify-content: center;
+          //   position: absolute;
+          //   z-index: 3;
+          //   top: 50%;
+          //   left: 50%;
+          //   transform: translate(-50%, -50%);
+          //   border: 0px none;
+          //   appearance: none;
+          //   svg {
+          //     transform: translateX(3px);
+          //   }
+          //   @include media('<=tablet') {
+          //     transform: translate(-50%, -50%) scale(0.5);
+          //   }
+          // }
+        }
+      }
+    }
+    .owl-nav {
+      max-width: 1084px;
+      margin: 0px auto;
+      padding: 0px;
+      transform: translateY(-20px);
+      .owl-prev,
+      .owl-next {
+        width: initial;
+        height: initial;
+        background-color: transparent;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 24px;
+        &:hover {
+          background-color: transparent !important;
+        }
+        &.disabled {
+          color: RGBA(0, 0, 0, 0.25);
+        }
+      }
+    }
+    .owl-dots {
+      @include media('>tablet') {
+        max-width: 1084px;
+        margin: 0px auto;
+        padding-left: 191px;
+        transform: translateY(-28px);
+      }
+      @include media('<=tablet') {
+        position: absolute;
+        top: 215px;
+        width: 100%;
+        justify-content: center;
+        .owl-dot {
+          background-color: transparent;
+          span {
+            height: 12px;
+            width: 12px;
+          }
+          &.active {
+            span {
+              background-color: $color-yellow;
+            }
+          }
+        }
+      }
+    }
+    @include media('>small') {
+      .owl-item {
+        .btn,
+        button,
+        a {
+          display: none;
+        }
+        &.active {
+          .btn,
+          button {
+            display: inline-flex;
+          }
+          a {
+            display: initial;
+          }
+        }
+      }
+    }
+  }
+
+  &__histories {
+    margin-top: 59px;
+    position: relative;
+
+    @include media('<=small') {
+      .container {
+        padding: 0px;
+      }
+    }
+    .owl-stage {
+      display: flex;
+      // align-items: center;
+      position: relative;
+      z-index: 2;
+
+      @include media('<=small') {
+        padding-left: 20px;
+      }
+    }
+    .owl-nav {
+      position: absolute;
+      width: calc(100% + 128px);
+      top: 50%;
+      left: -64px;
+      transform: translateY(-50%);
+      justify-content: space-between;
+      z-index: -1;
+    }
+    .owl-dots {
+      justify-content: center;
+      margin-top: 30px;
+    }
+    a:not(.btn) {
+      color: $color-black;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 25px;
+      line-height: 36px;
+      position: relative;
+      font-weight: normal;
+      padding: 0 20px;
+      @include media('>small') {
+        font-size: 48px;
+        line-height: 98px;
+        padding: initial;
+      }
+      &::after {
+        content: url('./assets/img/elements/home/ft-historia.svg');
+        position: absolute;
+        left: -129px;
+        top: -60px;
+        z-index: -1;
+        @include media('<=small') {
+          transform: scale(0.425);
+          top: -110px;
+        }
+      }
+    }
+    &__grid {
+      margin-top: 22px;
+    }
+  }
+
+  &__support {
+    margin-top: 77px;
+    // overflow-x: hidden;
+    h2 {
+      @extend %font-gloria;
+      font-size: 25px;
+      line-height: 48px;
+      font-weight: normal;
+      position: relative;
+      margin-bottom: 20px;
+      @include media('>small') {
+        font-size: 48px;
+        line-height: 95px;
+        margin-bottom: initial;
+      }
+      &::after {
+        content: url('./assets/img/elements/home/ft-apoio.svg');
+        position: absolute;
+        left: -463px;
+        top: -65px;
+        z-index: -1;
+        @include media('<=small') {
+          content: url('./assets/img/elements/home/ft-apoio-m.svg');
+          left: -190px;
+          top: 30px;
+        }
+      }
+    }
+    &__gallery {
+      &__item {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 27px;
+        align-items: center;
+        padding-bottom: 60px;
+        @include media('>small') {
+          grid-template-columns: 610px auto;
+          grid-gap: 64px;
+        }
+        figure {
+          width: 100%;
+          height: initial;
+          justify-self: flex-end;
+          position: relative;
+          @include media('>small') {
+            width: 542px;
+            height: 321px;
+          }
+          &::after {
+            content: url('./assets/img/elements/home/balls-purple.svg');
+            position: absolute;
+            right: -34px;
+            bottom: -58px;
+            z-index: 2;
+            @include media('<=small') {
+              display: none;
+            }
+          }
+          img {
+            @extend %imgcover;
+            position: relative;
+            z-index: 1;
+          }
+        }
+        h3 {
+          font-size: 20px;
+          line-height: 24px;
+          @include media('>small') {
+            font-size: 32px;
+            line-height: 38px;
+          }
+        }
+        a {
+          margin: 40px auto 0;
+          @include media('<=small') {
+            margin: 30px auto 0;
+            display: flex;
+            max-width: 189px;
+          }
+        }
+      }
+      @include media('>small') {
+        .owl-item {
+          .btn {
+            display: none;
+          }
+          &.active {
+            .btn {
+              display: inline-flex;
+            }
+          }
+        }
+      }
+      .owl-nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        @include media('>small') {
+          width: initial;
+          display: inline-flex;
+          top: initial;
+          bottom: 0;
+          left: 330px;
+        }
+        .owl-prev {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+
+  .newsletter {
+    margin-top: 0px;
+    padding-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+    @include media('>small') {
+      margin-top: 100px;
+      &::after {
+        content: url('./assets/img/elements/home/bottom.svg');
+        position: absolute;
+        right: -134px;
+        bottom: -149px;
+        z-index: -1;
+      }
+    }
+    &__grid {
+      display: block;
+      @include media('>small') {
+        margin: 0 26px;
+        display: flex;
+      }
+      &__text {
+        background-color: $color-yellow;
+        padding: 10px 0 109px;
+        position: relative;
+        max-height: 240px;
+        @include media('>small') {
+          padding: 30px 24px 62px 30px;
+        }
+        &::after {
+          content: url('./assets/img/elements/home/balls-purple.svg');
+          position: absolute;
+          right: 20px;
+          bottom: -43px;
+          z-index: 2;
+          @include media('<=small') {
+            right: -61px;
+            bottom: 57px;
+            transform: scale(0.75);
+          }
+        }
+        &::before {
+          content: '';
+          display: block;
+          background-color: $color-yellow;
+          width: 100vw;
+          height: 100%;
+          position: absolute;
+          top: 0;
+          left: -20px;
+          z-index: -1;
+          @include media('>small') {
+            width: 137px;
+            left: initial;
+            right: 0;
+            transform: translateX(100%);
+          }
+        }
+        h2 {
+          @extend %font-gloria;
+          font-size: 25px;
+          line-height: 49px;
+          font-weight: normal;
+          @include media('>small') {
+            font-size: 40px;
+            line-height: 79px;
+          }
+        }
+        p {
+          margin-top: 11px;
+          font-size: 18px;
+          line-height: 26px;
+          @include media('>small') {
+            margin-top: 30px;
+            max-width: 310px;
+            line-height: 21px;
+          }
+        }
+      }
+      &__form {
+        margin-top: -100px;
+        background-color: $color-white;
+        border-radius: 10px;
+        padding: 43px 25px 43px 15px;
+        display: block;
+        position: relative;
+        @include media('>small') {
+          width: 650px;
+          padding: 44px 56px;
+          margin-top: 36px;
+        }
+        .row {
+          width: 100%;
+          @include media('>small') {
+            display: flex;
+          }
+          label {
+            margin-right: 24px;
+            &:last-child {
+              margin-right: initial;
+            }
+          }
+          @include media('>small') {
+            &:nth-child(2) {
+              label {
+                &:last-child {
+                  max-width: 97px;
+                }
+              }
+            }
+          }
+        }
+        .btn {
+          display: flex;
+          margin-top: 30px;
+          border: 0px none;
+          width: 100%;
+          @include media('>small') {
+            width: initial;
+            margin-top: 40px;
+            display: inline-flex;
+          }
+        }
+      }
+    }
+  }
+}
+
+main.home {
+  overflow-x: hidden;
+}

@@ -1,0 +1,455 @@
+.page-template-about-desafio {
+  overflow-x: hidden;
+}
+
+.about-desafio {
+  margin-bottom: 40px;
+  @include media('>small') {
+    margin-bottom: 95px;
+  }
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    @include media('>small') {
+      grid-template-columns: 630px auto;
+    }
+    &__text {
+      @include media('>small') {
+        padding-left: 109px;
+      }
+      p {
+        font-size: 16px;
+        line-height: 26px;
+        margin-bottom: 20px;
+        @include media('>small') {
+          font-size: 24px;
+          line-height: 37px;
+        }
+      }
+    }
+    &__title {
+      justify-self: center;
+      text-align: right;
+      position: relative;
+      padding-top: 59px;
+      @include media('>small') {
+        justify-self: flex-end;
+        padding-top: initial;
+      }
+      h2 {
+        @extend %font-gloria;
+        font-size: 37px;
+        line-height: 51px;
+        font-weight: 400;
+        max-width: 200px;
+        margin: 0px auto 0px;
+        @include media('>small') {
+          max-width: 387px;
+          font-size: 70px;
+          line-height: 108px;
+          margin: initial;
+        }
+      }
+      a {
+        text-transform: uppercase;
+        font-size: 12px;
+        display: flex;
+        width: 186px;
+        margin-left: auto;
+        margin-top: 18px;
+        @include media('>small') {
+          font-size: 16px;
+          width: 288px;
+          margin-top: 30px;
+        }
+      }
+      &::after {
+        content: url('./assets/img/elements/sobre-desafio/bg-desafio.svg');
+        position: absolute;
+        right: 490px;
+        top: 160px;
+        transform: translate(100%, -40%);
+        z-index: -1;
+        @include media('<=small') {
+          content: url('./assets/img/elements/sobre-desafio/bg-desafio-m.svg');
+          position: absolute;
+          right: 270px;
+          top: 80px;
+        }
+      }
+    }
+  }
+
+  &__participate {
+    margin-top: 95px;
+    padding: 28px 0 38px;
+    background-color: $color-white;
+    position: relative;
+    width: 100%;
+    @include media('>small') {
+      border-top-right-radius: 40px;
+      border-bottom-right-radius: 40px;
+      max-width: 915px;
+      padding: 36px 0 51px 100px;
+    }
+    &::after {
+      content: url('./assets/img/elements/sobre-desafio/bg-participate.svg');
+      position: absolute;
+      left: 90px;
+      top: 90px;
+      transform: translate(-100%, -40%);
+      @include media('<=small') {
+        content: url('./assets/img/elements/sobre-desafio/bg-participate-m.svg');
+        left: 60px;
+        top: 21px;
+      }
+    }
+    &::before {
+      content: '';
+      width: 100vw;
+      height: 100%;
+      background-color: $color-white;
+      transform: translateX(-20px);
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: -1;
+      @include media('>small') {
+        width: 100%;
+        transform: translateX(-100%);
+      }
+    }
+
+    h2 {
+      @extend %font-gloria;
+      font-size: 25px;
+      line-height: 36px;
+      font-weight: 400;
+      color: $color-black;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      @include media('>small') {
+        font-size: 45px;
+        line-height: 89px;
+        color: $color-primary;
+      }
+    }
+    p {
+      font-size: 16px;
+      line-height: 26px;
+      max-width: 642px;
+      @include media('>small') {
+        padding-left: 72px;
+        font-size: 20px;
+        line-height: 37px;
+      }
+    }
+  }
+
+  &__awards {
+    margin-top: 100px;
+    @include media('>small') {
+      padding-left: 90px;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 30px;
+      line-height: 59px;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      position: relative;
+      @include media('>small') {
+        font-size: 70px;
+        line-height: 138px;
+      }
+      i {
+        font-size: 60px;
+        margin-right: 18px;
+        @include media('>small') {
+          font-size: 127px;
+          margin-right: 32px;
+        }
+      }
+      &::after {
+        content: url('./assets/img/elements/sobre-desafio/bg-premios.svg');
+        position: absolute;
+        left: 600px;
+        top: 150px;
+        transform: translate(-100%, -40%);
+        z-index: -1;
+        @include media('<=small') {
+          content: url('./assets/img/elements/sobre-desafio/bg-premios-m.svg');
+          left: 340px;
+          top: 70px;
+        }
+      }
+    }
+    &__carrossel {
+      position: relative;
+      margin-top: 23px;
+      @include media('<=small') {
+        width: 100vw;
+        margin-left: -20px;
+        &::after {
+          content: url('./assets/img/elements/sobre-desafio/balls-m.svg');
+          position: absolute;
+          right: 20px;
+          top: -10px;
+        }
+      }
+      &__item {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 12px;
+        @include media('>small') {
+          grid-template-columns: auto auto;
+          grid-gap: initial;
+        }
+        figure {
+          height: 264px;
+          width: 100vw;
+          @include media('>small') {
+            height: 497px;
+            width: 602px;
+            margin-left: initial;
+          }
+          img {
+            @extend %imgcover;
+          }
+        }
+        h4 {
+          margin-top: 12px;
+          font-size: 18px;
+          line-height: 23px;
+          font-weight: 400;
+          width: 341px;
+          margin-left: initial;
+          padding: 0 40px 0 20px;
+          position: relative;
+          @include media('>small') {
+            margin-top: 56px;
+            font-size: 40px;
+            line-height: 50px;
+            margin-left: auto;
+            padding: initial;
+          }
+          @include media('>small') {
+            padding-bottom: 130px;
+            &::after {
+              content: url('./assets/img/elements/sobre-desafio/balls.svg');
+              position: relative;
+              left: -90px;
+              bottom: -50px;
+            }
+          }
+          strong {
+            font-weight: 900;
+          }
+        }
+      }
+      .owl-nav {
+        position: relative;
+        left: 20px;
+        top: 10px;
+        @include media('>small') {
+          position: absolute;
+          left: 510px;
+          top: 510px;
+        }
+        .owl-prev {
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+
+  &__list {
+    margin-top: 150px;
+    display: block;
+    @include media('>small') {
+      padding-left: 90px;
+      display: grid;
+      grid-template-columns: 418px auto;
+    }
+    &__item {
+      margin-bottom: 50px;
+      @include media('>small') {
+        margin-bottom: initial;
+      }
+      h3 {
+        @extend %font-gloria;
+        font-size: 25px;
+        line-height: 36px;
+        font-weight: 400;
+        margin-bottom: 17px;
+        position: relative;
+        min-height: 72px;
+        @include media('>small') {
+          font-size: 56px;
+          line-height: 62px;
+          margin-bottom: 30px;
+          min-height: initial;
+        }
+        &::after {
+          position: absolute;
+          z-index: -1;
+          @include media('<=small') {
+            top: -41px;
+            left: -83px;
+          }
+        }
+      }
+      p {
+        font-size: 16px;
+        line-height: 28px;
+        margin-bottom: 30px;
+      }
+      &:nth-child(1) {
+        h3 {
+          &::after {
+            content: url('./assets/img/elements/sobre-desafio/ft-yellow-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/sobre-desafio/ft-yellow.svg');
+              top: -30px;
+              left: -85px;
+            }
+          }
+        }
+      }
+      &:nth-child(2) {
+        @include media('>small') {
+          max-width: 216px;
+          margin-left: 150px;
+        }
+        h3 {
+          &::after {
+            content: url('./assets/img/elements/sobre-desafio/ft-blue-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/sobre-desafio/ft-blue.svg');
+              top: -40px;
+              left: -80px;
+            }
+          }
+        }
+      }
+      &:nth-child(3) {
+        @include media('>small') {
+          margin-top: 80px;
+          grid-column: span 2;
+          display: grid;
+          grid-template-columns: 270px auto;
+          grid-gap: 64px;
+        }
+        h3 {
+          &::after {
+            content: url('./assets/img/elements/sobre-desafio/ft-orange-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/sobre-desafio/ft-orange.svg');
+              top: -40px;
+              left: -130px;
+            }
+          }
+        }
+        p {
+          max-width: 453px;
+        }
+      }
+    }
+  }
+
+  &__links {
+    @include media('>small') {
+      display: flex;
+      margin-top: 100px;
+    }
+    &__item {
+      padding: 16px 24px 16px;
+      text-align: center;
+      width: 100%;
+      border: 2px solid $color-black;
+      border-radius: 40px;
+      margin-bottom: 13px;
+      @include media('>small') {
+        margin-right: 20px;
+        padding: 29px 0 36px;
+        margin-bottom: initial;
+      }
+      span {
+        @include media('<=small') {
+          display: flex;
+          align-items: center;
+          img {
+            max-height: 76px;
+          }
+          h4 {
+            margin-top: 20px;
+          }
+        }
+      }
+      h4 {
+        @extend %font-gloria;
+        font-weight: 400;
+        height: 70px;
+        margin-bottom: -5px;
+        @include media('>small') {
+          margin-bottom: 41px;
+          margin-bottom: 10px;
+        }
+      }
+      a {
+        display: flex;
+        max-width: 288px;
+        margin: 0px auto;
+        height: 54px;
+        border-radius: 40px;
+        @include media('>small') {
+          margin-top: 41px;
+        }
+
+        @include media('<=small') {
+          font-size: 12px;
+          height: 43px;
+        }
+      }
+      &:nth-child(1) {
+        h4 {
+          font-size: 20px;
+          line-height: 40px;
+          @include media('>small') {
+            font-size: 40px;
+            line-height: 79px;
+          }
+        }
+      }
+      &:nth-child(2),
+      &:last-child {
+        h4 {
+          font-size: 20px;
+          line-height: 27px;
+          max-width: 206px;
+          margin-right: auto;
+          text-align: left;
+          @include media('>small') {
+            text-align: center;
+            margin-left: auto;
+            font-size: 30px;
+            line-height: 35px;
+          }
+        }
+      }
+      &:last-child {
+        @include media('>small') {
+          margin-right: initial;
+        }
+        @include media('<=small') {
+          h4 {
+            margin-top: initial;
+          }
+        }
+      }
+    }
+  }
+}

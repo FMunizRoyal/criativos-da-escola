@@ -1,0 +1,208 @@
+.footer {
+  background-color: $color-primary;
+  color: $color-white;
+  position: relative;
+  display: block;
+  min-height: 161px;
+  @include media('>small') {
+    display: flex;
+    align-items: center;
+  }
+  &__logo {
+    background-color: $color-green;
+    display: block;
+    width: 100vw;
+    padding: 11px 0;
+    text-align: center;
+    @include media('>small') {
+      background-color: initial;
+      display: initial;
+      width: initial;
+      padding: initial;
+      text-align: initial;
+      position: absolute;
+      left: -10px;
+      top: -38px;
+    }
+    img {
+      @include media('<=small') {
+        max-height: 60px;
+      }
+    }
+  }
+  .container {
+    width: 100%;
+  }
+  &__wrapper {
+    text-align: center;
+    padding: 28px 0px 34px;
+    @include media('>small') {
+      padding: 56px 0px;
+      text-align: initial;
+      display: grid;
+      grid-template-columns: 768px 200px;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-left: 90px;
+    }
+  }
+  &__menu {
+    .menu {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-gap: 20px;
+      text-align: left;
+      @include media('>small') {
+        grid-template-columns: 200px 210px 217px 141px;
+        grid-template-rows: 47px;
+        grid-gap: initial;
+        text-align: initial;
+      }
+      li {
+        @include media('>small') {
+          &:first-child {
+            grid-row: span 2;
+          }
+          &:nth-child(4) {
+            grid-row: 2;
+            grid-column: 3;
+            padding-top: 55px;
+          }
+          &:last-child {
+            grid-row: 2;
+            grid-column: 4;
+          }
+        }
+        a {
+          color: $color-white;
+          font-weight: 16px;
+          line-height: 20px;
+          font-weight: 700;
+          &[disabled] {
+            pointer-events: none;
+          }
+          @include media('>small') {
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+        .submenu {
+          margin-top: 5px;
+          li {
+            padding-top: initial;
+            grid-row: initial;
+            grid-column: initial;
+            a {
+              font-weight: 400;
+              font-weight: 15px;
+              line-height: 24px;
+            }
+          }
+        }
+      }
+    }
+  }
+  &__social {
+    p {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: bold;
+      @include media('<=small') {
+        margin-top: 21px;
+      }
+    }
+    ul {
+      display: flex;
+      margin: 16px 0;
+      justify-content: center;
+      @include media('>small') {
+        justify-content: initial;
+      }
+      li {
+        margin-right: 28px;
+        &:last-child {
+          margin-right: initial;
+        }
+        a {
+          i {
+            font-size: 21px;
+            &::before {
+              color: $color-white;
+            }
+          }
+        }
+      }
+    }
+  }
+  &__cc {
+    text-align: center;
+    margin-top: 32px;
+    @include media('>small') {
+      text-align: right;
+      margin-top: -62px;
+      padding-right: 50px;
+    }
+  }
+  &__initiative {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: 21px;
+    align-self: flex-end;
+    @include media('>small') {
+      justify-content: initial;
+      margin-top: initial;
+    }
+    p {
+      font-size: 12px;
+      margin-right: 17px;
+      line-height: initial;
+    }
+    ul {
+      margin-bottom: initial;
+    }
+  }
+  &__scrollTop {
+    height: 100%;
+    width: 73px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $color-blue;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    figure {
+      margin-top: 7px;
+      &::before {
+        content: '\e904';
+        font-family: 'icomoon' !important;
+        speak: never;
+        font-style: normal;
+        font-weight: normal;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        position: absolute;
+        top: calc(50% - 70px);
+        left: 50%;
+        transform: translateX(-50%);
+        color: $color-black;
+        font-size: 11px;
+        transition: 0.3s ease-in-out;
+      }
+      img {
+        margin-top: 7px;
+      }
+    }
+    &:hover {
+      figure {
+        &:before {
+          top: calc(50% - 80px);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+.page-template-courses {
+  overflow-x: hidden;
+
+  .single-project__gallery {
+    @include media('<=small') {
+      margin-top: 100px;
+    }
+  }
+}
+
+.courses {
+  margin-bottom: 80px;
+  &__content {
+    p {
+      margin-bottom: 34px;
+      font-size: 16px;
+      line-height: 24px;
+      @include media('>small') {
+        margin-bottom: 20px;
+        font-size: 20px;
+        line-height: 35px;
+      }
+    }
+  }
+
+  &__numbers {
+    margin-top: 100px;
+    margin-bottom: 0px;
+    @include media('>small') {
+      margin-bottom: 175px;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 25px;
+      line-height: 36px;
+      font-weight: 400;
+      position: relative;
+      @include media('>small') {
+        margin-left: 95px;
+        font-size: 60px;
+        line-height: 90px;
+      }
+      &::after {
+        content: url('./assets/img/elements/cursos/bg-numeros-m.svg');
+        position: absolute;
+        left: 45px;
+        top: 25px;
+        transform: translate(-100%, -40%);
+        z-index: -1;
+        @include media('>small') {
+          content: url('./assets/img/elements/cursos/bg-numeros.svg');
+          left: 426px;
+          top: 130px;
+        }
+      }
+    }
+    &__list {
+      background-color: $color-white;
+      width: 100%;
+      max-width: 816px;
+      margin-top: 10px;
+      margin-left: auto;
+      margin-right: 60px;
+      padding: 25px 35px;
+      border-radius: 10px;
+      @include media('>small') {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 25px 45px;
+      }
+      &__item {
+        @include media('<=small') {
+          margin-bottom: 35px;
+        }
+        h3 {
+          font-size: 71px;
+          line-height: 83px;
+          font-weight: 900;
+        }
+        p {
+          max-width: 209px;
+          font-size: 20px;
+          line-height: 24px;
+        }
+        &:nth-child(1) {
+          h3 {
+            color: $color-primary;
+          }
+        }
+        &:nth-child(2) {
+          h3 {
+            color: $color-secondary;
+          }
+        }
+        &:nth-child(3) {
+          h3 {
+            color: $color-orange;
+          }
+        }
+      }
+    }
+  }
+
+  &__completed {
+    margin-top: 170px;
+    position: relative;
+    @include media('>small') {
+      margin-top: 150px;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 32px;
+      line-height: 45px;
+      font-weight: 400;
+      position: relative;
+      max-width: 157px;
+      margin-left: 14px;
+      @include media('>small') {
+        margin-left: 34px;
+        font-size: 45px;
+        line-height: 63px;
+        max-width: 217px;
+      }
+      &::after {
+        content: url('./assets/img/elements/cursos/bg-cursos.svg');
+        position: absolute;
+        left: 476px;
+        top: 0px;
+        transform: translate(-100%, -40%) scale(0.75);
+        z-index: -1;
+        @include media('>small') {
+          left: 520px;
+          top: 5px;
+          transform: translate(-100%, -40%);
+        }
+      }
+    }
+    &__wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-gap: 36px;
+      align-items: flex-end;
+      @include media('>small') {
+        grid-template-columns: 533px auto;
+        grid-gap: 17px;
+      }
+    }
+    &__list {
+      &__wrapper {
+        margin-top: 10px;
+        background-color: $color-white;
+        padding: 36px 24px 31px 20px;
+        width: 100vw;
+        margin-left: -20px;
+        @include media('>small') {
+          padding: 34px 38px;
+          margin-top: 20px;
+          width: initial;
+          margin-left: initial;
+          border-radius: 10px;
+        }
+      }
+      &__item {
+        h3 {
+          font-size: 24px;
+          line-height: 28px;
+          color: $color-secondary;
+          font-weight: 900;
+          @include media('>small') {
+            font-size: 32px;
+            line-height: 38px;
+          }
+        }
+        hr {
+          margin-top: 17px;
+          margin-bottom: 23px;
+          border: 0px none;
+          height: 1px;
+          width: 100%;
+          background-color: #d2d2d2;
+        }
+        p {
+          color: RGBA(0, 0, 0, 0.5);
+          font-size: 14px;
+          line-height: 16px;
+          text-align: center;
+        }
+        &__partners {
+          max-width: calc(100vw - 106px);
+          margin: 0px auto;
+          @include media('>small') {
+            max-width: 354px;
+          }
+          ul {
+            margin-top: 16px;
+          }
+        }
+      }
+
+      .owl-nav {
+        position: absolute;
+        top: -55px;
+        left: 225px;
+        @include media('>small') {
+          top: -65px;
+          left: 295px;
+        }
+        .owl-prev:not(.disabled),
+        .owl-next:not(.disabled) {
+          background-color: $color-secondary;
+        }
+        .owl-prev {
+          margin-right: 8px;
+        }
+        &--small {
+          top: initial;
+          bottom: 30px;
+          left: -3px;
+          width: calc(100% + 60px);
+          display: flex;
+          justify-content: space-between;
+          @include media('>small') {
+            width: calc(100% + 100px);
+            left: -50px;
+          }
+          .owl-prev,
+          .owl-next {
+            width: 24px;
+            height: 24px;
+            i {
+              font-size: 11px;
+            }
+          }
+          .owl-prev:not(.disabled),
+          .owl-next:not(.disabled) {
+            background-color: $color-primary;
+          }
+          .owl-prev {
+            margin-right: initial;
+          }
+        }
+      }
+    }
+    &__take {
+      background: url('./assets/img/elements/cursos/bg-cursos-m.svg') no-repeat
+        100px 60px $color-white;
+      padding: 50px 20px;
+      width: 100vw;
+      margin-left: -20px;
+      @include media('>small') {
+        background: url('./assets/img/elements/cursos/bg-fazer-curso.svg')
+          no-repeat 170px calc(100% + 200px) $color-white;
+        border-radius: 10px;
+        padding: 50px 55px;
+        width: initial;
+        margin-left: initial;
+      }
+
+      h3 {
+        max-width: 269px;
+        @include media('<=small') {
+          font-size: 36px;
+          line-height: 40px;
+        }
+      }
+      p,
+      a {
+        max-width: 312px;
+      }
+      h3 {
+        font-size: 42px;
+        line-height: 44px;
+        font-weight: 900;
+        color: $color-primary;
+      }
+      p {
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 29px;
+      }
+      a {
+        min-width: initial;
+        width: 100%;
+        margin-top: 39px;
+      }
+    }
+  }
+
+  .single-project__gallery {
+    h2 {
+      font-size: 40px;
+    }
+    figure {
+      height: 548px;
+      img {
+        height: 528px;
+      }
+      figcaption {
+        font-size: 14px;
+        line-height: 16px;
+        color: RGBA(0, 0, 0, 0.5);
+        margin-top: 7px;
+      }
+    }
+  }
+}

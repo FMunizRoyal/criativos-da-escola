@@ -1,0 +1,187 @@
+.post-project {
+  background-color: $color-white;
+  border-radius: 8px;
+  padding: 28px 27px 25px 25px;
+  position: relative;
+  overflow: hidden;
+  @include media('>small') {
+    padding: 28px 34px 25px;
+  }
+  &__svg {
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    z-index: 1;
+  }
+  &__content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+  }
+  &__links {
+    display: flex;
+    margin-top: 44px;
+    a {
+      min-width: initial;
+      font-size: 14px;
+      padding: 0px;
+      display: flex;
+      width: 100%;
+      @include media('<=small') {
+        height: 27px;
+        font-size: 13px;
+      }
+      &:nth-child(1) {
+        max-width: 102px;
+        margin-right: 10px;
+      }
+      &:nth-child(2) {
+        max-width: 168px;
+      }
+    }
+  }
+  h3 {
+    font-size: 21px;
+    line-height: 24px;
+    font-weight: 900;
+    margin-bottom: 13px;
+    @include media('>small') {
+      font-size: 24px;
+      line-height: 28px;
+    }
+  }
+  p {
+    font-size: 14px;
+    line-height: 16px;
+    strong {
+      font-size: 16px;
+      line-height: 19px;
+      margin-bottom: 5px;
+      display: block;
+    }
+    &.themes {
+      max-width: 258px;
+    }
+    &.status {
+      display: none;
+      align-items: center;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 14px;
+      margin-top: 13px;
+      i {
+        margin-right: 9px;
+        font-size: 21px;
+      }
+    }
+  }
+  hr {
+    width: 100%;
+    height: 1px;
+    background-color: #d2d2d2;
+    border: 0px none;
+    margin: 13px 0;
+  }
+  h4 {
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  h3,
+  h4,
+  a {
+    color: $color-orange;
+  }
+  .post-project__svg .color {
+    fill: $color-orange;
+  }
+  &--finalista,
+  &--premiado,
+  &--mencao {
+    p {
+      &.status {
+        display: flex;
+        &::before {
+          font-family: 'icomoon' !important;
+          speak: never;
+          font-style: normal;
+          font-weight: normal;
+          font-variant: normal;
+          text-transform: none;
+          line-height: 1;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          margin-right: 9px;
+          font-size: 21px;
+        }
+      }
+    }
+  }
+  &--premiado {
+    h3,
+    h4,
+    a {
+      color: $color-secondary;
+    }
+    p {
+      &.status {
+        &::before {
+          content: '\e907';
+          color: $color-secondary;
+        }
+        &::after {
+          content: 'PREMIADO';
+        }
+      }
+    }
+    .post-project__svg .color {
+      fill: $color-secondary;
+    }
+  }
+  &--finalista {
+    h3,
+    h4,
+    a {
+      color: $color-primary;
+    }
+    p {
+      &.status {
+        &::before {
+          content: '\e90a';
+          color: $color-primary;
+        }
+        &::after {
+          content: 'FINALISTA';
+        }
+      }
+    }
+    .post-project__svg .color {
+      fill: $color-primary;
+    }
+  }
+  &--mencao {
+    h3,
+    h4,
+    a {
+      color: $color-blue;
+    }
+    p {
+      &.status {
+        &::before {
+          content: '\e90d';
+          color: $color-blue;
+        }
+        &::after {
+          content: 'MENÇÃO HONROSA';
+        }
+      }
+    }
+    .post-project__svg .color {
+      fill: $color-blue;
+    }
+  }
+}

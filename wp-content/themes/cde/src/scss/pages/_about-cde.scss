@@ -1,0 +1,446 @@
+.page-template-about-cde {
+  overflow-x: hidden;
+}
+
+.about-cde {
+  &__content {
+    &__wrapper {
+      position: relative;
+      max-width: 746px;
+      @include media('>small') {
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-content.svg');
+          position: absolute;
+          right: 100px;
+          top: 10px;
+          transform: translate(100%, -40%);
+          z-index: -1;
+        }
+      }
+      p {
+        margin-bottom: 20px;
+      }
+    }
+  }
+
+  &__numbers {
+    max-width: 1318px;
+    margin: 97px auto 0;
+    border-radius: 10px;
+    position: relative;
+    @include media('<=small') {
+      &::after {
+        content: '';
+        background-color: $color-white;
+        width: 21.57vw;
+        height: calc(100% + 146px);
+        position: absolute;
+        top: -66px;
+        left: 0px;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+    }
+    @include media('>small') {
+      background-color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 130px;
+    }
+    &__item {
+      max-width: 241px;
+      margin: 0px auto 77px;
+      position: relative;
+      padding-left: 20px;
+      @include media('>small') {
+        margin: 0px auto;
+        padding-left: initial;
+      }
+      &::after {
+        position: absolute;
+        top: -43px;
+        z-index: 1;
+      }
+      &:nth-child(1),
+      &:nth-child(4) {
+        &::after {
+          top: -35px;
+          @include media('>small') {
+            top: -55px;
+          }
+        }
+      }
+      &:nth-child(1) {
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-number-yellow.svg');
+          left: -42px;
+          @include media('>small') {
+            left: -52px;
+          }
+        }
+      }
+      &:nth-child(2) {
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-number-blue.svg');
+          left: -40px;
+          @include media('>small') {
+            left: -60px;
+          }
+        }
+      }
+      &:nth-child(3) {
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-number-orange.svg');
+          left: -28px;
+          @include media('>small') {
+            left: -43px;
+          }
+        }
+      }
+      &:nth-child(4) {
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-number-green.svg');
+          left: -30px;
+          @include media('>small') {
+            left: -45px;
+          }
+        }
+      }
+      p {
+        font-size: 20px;
+        line-height: 24px;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 2;
+        @include media('>small') {
+          font-size: 24px;
+          line-height: 28px;
+        }
+        strong {
+          display: block;
+          font-size: 32px;
+          line-height: 38px;
+          font-weight: 900;
+          @include media('>small') {
+            font-size: 40px;
+            line-height: 47px;
+          }
+        }
+      }
+    }
+  }
+
+  &__partners {
+    margin-top: 197px;
+    &__grid {
+      @include media('>small') {
+        display: grid;
+        grid-template-columns: auto 778px;
+      }
+      &__title {
+        position: relative;
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-parceiros.svg');
+          position: absolute;
+          left: -160px;
+          top: -190px;
+          z-index: -1;
+          @include media('<=small') {
+            content: url('./assets/img/elements/sobre-criativos/bg-parceiros-m.svg');
+            left: -80px;
+            top: -110px;
+          }
+        }
+        h2 {
+          @extend %font-gloria;
+          font-size: 26px;
+          line-height: 52px;
+          font-weight: 400;
+          margin-top: 70px;
+          @include media('>small') {
+            font-size: 48px;
+            line-height: 95px;
+            margin-left: 20px;
+          }
+        }
+      }
+      &__content {
+        background-color: $color-white;
+        padding: 21px 19px 33px;
+        @include media('>small') {
+          padding: 45px;
+          height: 360px;
+        }
+        p {
+          font-size: 16px;
+          line-height: 24px;
+          @include media('>small') {
+            font-size: 18px;
+            line-height: 29px;
+          }
+        }
+        &__list {
+          margin-top: 55px;
+          display: block;
+          @include media('>small') {
+            display: flex;
+          }
+          &__item {
+            &:nth-child(1) {
+              @include media('>small') {
+                margin-right: 120px;
+                position: relative;
+                &::after {
+                  content: '';
+                  display: block;
+                  width: 1px;
+                  height: 99px;
+                  background-color: #979797;
+                  position: absolute;
+                  top: 30px;
+                  right: -60px;
+                }
+              }
+            }
+            &:nth-child(2) {
+              margin-top: 31px;
+              @include media('>small') {
+                width: 354px;
+                margin: 0px auto;
+              }
+            }
+            p {
+              font-size: 14px;
+              color: RGBA(0, 0, 0, 0.5);
+              text-align: center;
+              margin-bottom: 11px;
+              @include media('>small') {
+                margin-bottom: 34px;
+              }
+            }
+            ul {
+              position: relative;
+              @include media('<=small') {
+                max-width: 102px;
+                margin: 0px auto;
+              }
+            }
+            .owl-nav {
+              justify-content: space-between;
+              width: calc(100% + 96px);
+              position: absolute;
+              top: 50%;
+              left: -48px;
+              transform: translateY(-50%);
+              .owl-prev,
+              .owl-next {
+                height: 24px;
+                width: 24px;
+                i {
+                  font-size: 10px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__alana {
+    margin-top: 73px;
+    @include media('>small') {
+      margin-top: 123px;
+    }
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      @include media('>small') {
+        grid-template-columns: 533px auto;
+        grid-gap: 97px;
+        align-items: flex-start;
+      }
+      &__text {
+        img {
+          display: none;
+          @include media('>small') {
+            display: initial;
+            margin-bottom: 34px;
+          }
+        }
+        p {
+          margin-bottom: 20px;
+        }
+      }
+      &__link {
+        a {
+          width: 100%;
+        }
+      }
+      &__visit {
+        position: relative;
+        grid-row: 1;
+        display: grid;
+        grid-template-columns: 168px auto;
+        align-items: center;
+        margin-bottom: 40px;
+        @include media('>small') {
+          margin-top: 62px;
+          grid-row: initial;
+          display: initial;
+          grid-template-columns: initial;
+          margin-bottom: initial;
+        }
+        &::after {
+          content: url('./assets/img/elements/sobre-criativos/bg-instituto-m.svg');
+          position: absolute;
+          left: -190px;
+          top: -75px;
+          z-index: -1;
+          @include media('>small') {
+            content: url('./assets/img/elements/sobre-criativos/bg-instituto.svg');
+            left: initial;
+            right: -240px;
+            top: -80px;
+          }
+        }
+        h2 {
+          @extend %font-gloria;
+          font-size: 26px;
+          line-height: 38px;
+          font-weight: 400;
+          max-width: 237px;
+          margin: 0 auto;
+          @include media('>small') {
+            font-size: 48px;
+            line-height: 74px;
+            margin: 121px auto 72px;
+          }
+        }
+        &__alana {
+          justify-self: center;
+          img {
+            max-width: 97px;
+          }
+        }
+        a {
+          display: flex;
+          width: 332px;
+          text-align: center;
+          margin: 0px auto;
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+
+  &__team {
+    margin-top: 62px;
+    @include media('>small') {
+      margin-top: 170px;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 26px;
+      font-weight: 400;
+      position: relative;
+      padding-bottom: 5px;
+      @include media('>small') {
+        font-size: 48px;
+        line-height: 74px;
+        padding-bottom: initial;
+      }
+      &::after {
+        content: url('./assets/img/elements/sobre-criativos/bg-equipe.svg');
+        position: absolute;
+        left: -330px;
+        top: -270px;
+        z-index: -1;
+        @include media('<=small') {
+          transform: scale(0.4);
+          left: -373px;
+          top: -360px;
+        }
+      }
+    }
+    figure {
+      width: calc(100% + 40px);
+      transform: translateX(-20px);
+      @include media('>small') {
+        margin-top: 10px;
+        width: 100%;
+        transform: initial;
+      }
+      img {
+        @extend %imgcover;
+      }
+      figcaption {
+        font-size: 12px;
+        line-height: 14px;
+        color: RGBA(0, 0, 0, 0.5);
+        margin-top: 5px;
+        padding: 0px 20px;
+        @include media('>small') {
+          font-size: 14px;
+          padding: 0px;
+        }
+      }
+    }
+  }
+
+  &__faq {
+    margin: 36px 0 30px;
+    @include media('>small') {
+      margin: 65px 0 100px;
+    }
+    &--margin {
+      margin: 50px 0 30px;
+      @include media('>small') {
+        margin: 100px 0 100px;
+      }
+    }
+    &__wrapper {
+      background: url('./assets/img/elements/sobre-criativos/bg-faq-m.svg')
+          no-repeat -475px -250px,
+        url('./assets/img/elements/sobre-criativos/bg-balls-m.svg') no-repeat
+          right -50px $color-white;
+      border-radius: 10px;
+      text-align: center;
+      padding: 21px 19px 53px;
+      @include media('>small') {
+        padding: 53px 0;
+        background: url('./assets/img/elements/sobre-criativos/bg-faq.svg')
+          no-repeat -450px -246px $color-white;
+      }
+      h2 {
+        @extend %font-gloria;
+        font-size: 26px;
+        line-height: 40px;
+        font-weight: 400;
+        max-width: 241px;
+        text-align: left;
+        @include media('>small') {
+          font-size: 50px;
+          line-height: 86px;
+          max-width: initial;
+          text-align: center;
+        }
+      }
+      p {
+        margin: 26px auto 45px;
+        max-width: 180px;
+        text-align: left;
+        @include media('>small') {
+          margin: 26px 0;
+          max-width: initial;
+          text-align: center;
+        }
+      }
+      a {
+        font-size: 14px;
+        padding: 0 24px;
+      }
+    }
+  }
+}

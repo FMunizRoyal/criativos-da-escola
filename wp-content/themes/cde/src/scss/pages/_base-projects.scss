@@ -1,0 +1,70 @@
+.base-projects {
+  margin-bottom: 114px;
+  &__featured {
+    margin-top: 50px;
+    text-align: center;
+  }
+  &__content {
+    img {
+      margin: 50px auto 0;
+    }
+    p {
+      max-width: 787px;
+      margin: 0 auto 45px;
+      font-size: 16px;
+      line-height: 26px;
+      text-align: center;
+      @include media('>small') {
+        font-size: 20px;
+        line-height: 35px;
+      }
+    }
+  }
+  &__filter {
+    label {
+      @include media('>small') {
+        &:nth-child(1) {
+          flex: 1 0 349px;
+        }
+        &:nth-child(3),
+        &:nth-child(4),
+        &:nth-child(8),
+        &:nth-child(9) {
+          flex: 1 0 257px;
+          max-width: 257px;
+        }
+        &:nth-child(5) {
+          flex: 1 0 165px;
+          max-width: 165px;
+          margin-right: initial;
+        }
+        &:nth-child(6) {
+          flex: 1 0 84px;
+          max-width: 84px;
+          input {
+            padding-right: initial;
+          }
+        }
+        &:nth-child(7) {
+          flex: 1 0 156px;
+          max-width: 156px;
+        }
+      }
+    }
+  }
+  &__posts {
+    @include media('<=small') {
+      .container {
+        padding: 0 7px;
+      }
+    }
+    &__grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      grid-gap: 18px;
+      @include media('>small') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+}

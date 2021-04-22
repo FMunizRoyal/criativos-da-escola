@@ -1,0 +1,16 @@
+.aside-thumb {
+  width: calc(100% - 44px);
+  height: 200px;
+  margin: 0 22px 14px;
+  border: 1px solid $color-black;
+  overflow: hidden;
+  img {
+    @extend %imgcover;
+    transition: 0.3s ease-in-out;
+  }
+  &:hover {
+    img {
+      transform: scale(1.1);
+    }
+  }
+}

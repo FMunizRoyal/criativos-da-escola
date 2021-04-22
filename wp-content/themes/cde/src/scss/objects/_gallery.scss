@@ -1,0 +1,51 @@
+.gallery {
+  &--single {
+    @include media('<=small') {
+      width: 100vw;
+      margin-left: -20px;
+    }
+    figure {
+      margin-bottom: 20px !important;
+      height: auto;
+      @include media('>small') {
+        width: 100%;
+        min-height: 400px;
+        transform: initial;
+      }
+      img {
+        @extend %imgcover;
+        height: 390px;
+        @include media('<=small') {
+          height: 280px;
+        }
+      }
+      figcaption {
+        max-width: initial;
+        margin-top: 10px;
+        @include media('<=small') {
+          padding: 0 20px;
+        }
+      }
+    }
+  }
+  .owl-dots {
+    justify-content: center;
+    margin-bottom: 50px;
+    .owl-dot {
+      margin-right: 7px;
+      span {
+        width: 18px;
+        height: 18px;
+        background-color: transparent;
+        border: 1px solid $color-black;
+        border-radius: 50%;
+      }
+      &.active {
+        span {
+          background-color: $color-primary;
+          border: 1px solid $color-primary;
+        }
+      }
+    }
+  }
+}

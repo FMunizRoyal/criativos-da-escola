@@ -1,0 +1,89 @@
+.post-history {
+  a {
+    color: $color-black;
+  }
+  &--center {
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    a {
+      color: $color-white;
+    }
+  }
+  figure {
+    height: 241px;
+    width: 200px;
+    position: relative;
+    overflow: hidden;
+    @include media('>small') {
+      height: 311px;
+      width: 100%;
+    }
+    img {
+      @extend %imgcover;
+      transition: 0.3s ease-in-out;
+    }
+    figcaption {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      background-color: $color-white;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 19px;
+      img {
+        margin-right: 10px;
+        height: 25px;
+        transform: initial !important;
+        width: auto !important;
+      }
+      p {
+        font-weight: 900;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: $color-black;
+      }
+    }
+  }
+  div {
+    // min-height: 138px;
+    h4 {
+      margin-top: 7px;
+      font-size: 12px;
+      line-height: 14px;
+      font-weight: 900;
+      color: $color-primary;
+      @include media('>small') {
+        font-size: 14px;
+        line-height: 16px;
+      }
+    }
+    h3 {
+      margin-top: 11px;
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 900;
+      @include media('>small') {
+        font-size: 24px;
+        line-height: 28px;
+      }
+    }
+  }
+  p {
+    color: RGBA(0, 0, 0, 0.5);
+    font-size: 14px;
+    line-height: 16px;
+    &.date {
+      margin-top: 18px;
+    }
+  }
+  &:hover {
+    figure {
+      img {
+        transform: scale(1.1);
+      }
+    }
+  }
+}

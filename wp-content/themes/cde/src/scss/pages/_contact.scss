@@ -1,0 +1,198 @@
+.page-template-contact {
+  overflow-x: hidden;
+}
+
+.contact {
+  margin-bottom: 70px;
+  .container {
+    @include media('<=small') {
+      padding: 0;
+    }
+  }
+  &__wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 30px;
+    @include media('>small') {
+      grid-template-columns: 642px auto;
+      grid-gap: 73px;
+      &::after {
+        content: url('./assets/img/elements/contato/bg.svg');
+        position: absolute;
+        right: 385px;
+        top: 640px;
+        transform: translate(100%, -40%);
+        z-index: -1;
+      }
+    }
+  }
+  &__form {
+    background-color: $color-white;
+    border-radius: 10px;
+    padding: 44px 20px;
+    @include media('>small') {
+      padding: 44px 53px;
+    }
+    form {
+      display: block;
+      @include media('>small') {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      label {
+        @include media('>small') {
+          &:nth-child(1),
+          &:nth-child(2) {
+            max-width: 256px;
+            flex: 1 0 256px;
+          }
+          &:nth-child(3) {
+            max-width: 415px;
+            flex: 1 0 415px;
+          }
+          &:nth-child(4) {
+            max-width: 97px;
+            flex: 1 0 97px;
+          }
+        }
+      }
+      button {
+        cursor: pointer;
+        width: 288px;
+        height: 54px;
+        margin-top: 32px;
+        border-radius: 40px;
+        font-size: 22px;
+        font-weight: 700;
+      }
+    }
+  }
+  &__aside {
+    &__item {
+      padding-left: 20px;
+      padding-right: 20px;
+      position: relative;
+      @include media('>small') {
+        border-radius: 10px;
+        padding-left: 34px;
+        padding-right: 34px;
+      }
+      &::after {
+        font-family: 'icomoon' !important;
+        speak: never;
+        font-style: normal;
+        font-weight: normal;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        position: absolute;
+      }
+      &:nth-child(1) {
+        background: url('./assets/img/elements/contato/bg-yellow.svg') no-repeat
+          $color-white right -10px;
+        padding-top: 66px;
+        padding-bottom: 32px;
+        @include media('>small') {
+          background: url('./assets/img/elements/contato/bg-yellow.svg')
+            no-repeat $color-white top right;
+        }
+        &::after {
+          content: '\e908';
+          font-size: 45px;
+          top: 43px;
+          right: 43px;
+          @include media('>small') {
+            font-size: 51px;
+          }
+        }
+        h3 {
+          max-width: 219px;
+          font-size: 22px;
+          line-height: 25px;
+          font-weight: 900;
+          max-width: 219px;
+        }
+        p {
+          a {
+            margin-top: 42px;
+            color: $color-black;
+            font-size: 18px;
+            line-height: 21px;
+            display: block;
+          }
+          strong {
+            display: flex;
+            align-items: center;
+            font-weight: 900;
+            margin-top: 27px;
+            i {
+              font-size: 31px;
+              margin-right: 14px;
+              &::before {
+                color: $color-black;
+              }
+            }
+            a {
+              display: initial;
+              margin-top: initial;
+              font-size: 28px;
+              line-height: 24px;
+            }
+            small {
+              font-size: 20px;
+            }
+          }
+        }
+        a {
+        }
+      }
+      &:nth-child(2) {
+        background: url('./assets/img/elements/contato/bg-blue.svg') no-repeat
+          $color-white bottom right;
+        padding-top: 38px;
+        padding-bottom: 56px;
+        margin-top: 22px;
+        &::after {
+          content: '\e906';
+          font-size: 73px;
+          bottom: 43px;
+          right: 43px;
+        }
+        h3 {
+          font-size: 22px;
+          line-height: 31px;
+          font-weight: 900;
+        }
+
+        h4 {
+          margin-top: 16px;
+          font-size: 22px;
+          line-height: 25px;
+          font-weight: 400;
+        }
+        p {
+          font-size: 16px;
+          line-height: 19px;
+          display: block;
+          a {
+            margin-top: 20px;
+            margin-bottom: 15px;
+            display: block;
+          }
+        }
+        a {
+          color: $color-black;
+        }
+        ul {
+          list-style: none;
+          margin-top: 20px;
+          li {
+            font-size: 16px;
+            line-height: 19px;
+          }
+        }
+      }
+    }
+  }
+}

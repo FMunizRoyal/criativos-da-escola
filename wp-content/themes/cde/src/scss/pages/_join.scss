@@ -1,0 +1,194 @@
+.page-template-join {
+  overflow-x: hidden;
+}
+
+.join {
+  margin-bottom: 50px;
+  .container {
+    @include media('<=small') {
+      padding: 0px;
+    }
+  }
+  &__grid {
+    &__item {
+      display: block;
+      margin-bottom: 40px;
+      @include media('>small') {
+        display: grid;
+        margin-bottom: 170px;
+        grid-gap: 0 64px;
+        grid-template-columns: 542px auto;
+      }
+      &__title {
+        grid-column: span 2;
+        margin-bottom: 15px;
+        padding: 0 20px;
+        @include media('>small') {
+          margin-bottom: 50px;
+          padding: initial;
+        }
+        h3 {
+          @extend %font-gloria;
+          font-size: 20px;
+          line-height: 20px;
+          font-weight: 400;
+          max-width: 682px;
+          text-align: center;
+          margin: 0px auto;
+          @include media('>small') {
+            font-size: 48px;
+            line-height: 60px;
+            // transform: translateX(-70px);
+          }
+        }
+      }
+      &__image {
+        width: 100vw;
+        height: 185px;
+        position: relative;
+        margin-bottom: 80px;
+        @include media('>small') {
+          width: 542px;
+          height: 313px;
+          margin-bottom: initial;
+        }
+        &::after {
+          position: absolute;
+          transform: translate(-100%, -40%);
+          bottom: -270px;
+          left: 280px;
+          z-index: -1;
+          @include media('>small') {
+            top: 165px;
+            left: 430px;
+            bottom: initial;
+          }
+        }
+        img {
+          @extend %imgcover;
+        }
+      }
+      &__content {
+        padding: 0px 20px;
+        @include media('>small') {
+          padding: initial;
+          padding-top: 63px;
+        }
+        p {
+          max-width: 285px;
+          font-size: 16px;
+          line-height: 26px;
+          @include media('>small') {
+            font-size: 18px;
+            line-height: 30px;
+          }
+          &:first-child {
+            position: relative;
+            &::before {
+              content: '';
+              width: 111px;
+              height: 4px;
+              background-color: $color-blue;
+              display: block;
+              position: absolute;
+              left: 0px;
+              top: -16px;
+              @include media('>small') {
+                left: -38px;
+              }
+            }
+          }
+        }
+        a {
+          width: 288px;
+          margin-top: 45px;
+        }
+      }
+      &:nth-child(1) {
+        .join__grid__item__image {
+          &::after {
+            content: url('./assets/img/elements/junte-se-nos/bg-yellow-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/junte-se-nos/bg-yellow.svg');
+            }
+          }
+        }
+      }
+      &:nth-child(2) {
+        grid-template-columns: auto 542px;
+        .join__grid__item__image {
+          grid-column: 2;
+          &::after {
+            content: url('./assets/img/elements/junte-se-nos/bg-blue-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/junte-se-nos/bg-blue.svg');
+              transform: translate(100%, -40%);
+              left: initial;
+              right: 380px;
+              top: 135px;
+            }
+          }
+        }
+        .join__grid__item__content {
+          grid-column: 1;
+          grid-row: 2;
+          margin-left: auto;
+        }
+      }
+      &:nth-child(3) {
+        .join__grid__item__image {
+          &::after {
+            content: url('./assets/img/elements/junte-se-nos/bg-green-m.svg');
+            @include media('>small') {
+              content: url('./assets/img/elements/junte-se-nos/bg-green.svg');
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__contact {
+    background-color: $color-white;
+    border-radius: 10px;
+    max-width: 772px;
+    margin: 0px auto;
+    padding: 54px 20px;
+    background: url('./assets/img/elements/junte-se-nos/contato-m.svg')
+        no-repeat calc(100% + 220px) calc(100% + 280px),
+      url('./assets/img/elements/junte-se-nos/balls.svg') no-repeat right -33px $color-white;
+    @include media('>small') {
+      background: $color-white
+        url('./assets/img/elements/junte-se-nos/contato.svg') no-repeat 410px -220px;
+      padding: 30px 66px;
+    }
+    h2 {
+      @extend %font-gloria;
+      font-size: 32px;
+      line-height: 40px;
+      font-weight: 400;
+      color: $color-primary;
+      max-width: 155px;
+      @include media('>small') {
+        font-size: 40px;
+        max-width: initial;
+      }
+    }
+    p {
+      margin-top: 32px;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 27px;
+    }
+    a {
+      width: 271px;
+      height: 54px;
+      border-radius: 40px;
+      margin-top: 47px;
+      @include media('>small') {
+        width: 288px;
+        margin-top: 40px;
+      }
+    }
+  }
+}

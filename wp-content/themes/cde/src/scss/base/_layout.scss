@@ -1,0 +1,250 @@
+body {
+  @extend %font-roboto;
+  background-color: $color-bg;
+  &.noscroll {
+    overflow: hidden;
+  }
+}
+
+.container {
+  padding: 0px 20px;
+  @include media('>tablet') {
+    max-width: 1084px;
+    margin: 0px auto;
+    padding: 0px;
+  }
+}
+
+.container2 {
+  padding: 0px 20px;
+  @include media('>tablet') {
+    max-width: 746px;
+    margin: 0px auto;
+    padding: 0px;
+  }
+}
+
+p {
+  font-size: 16px;
+  line-height: 26px;
+  @include media('>small') {
+    font-size: 20px;
+    line-height: 35px;
+  }
+}
+
+label {
+  width: 100%;
+  display: block;
+  &.error {
+    input,
+    textarea,
+    .select2-container--default {
+      border-color: $color-red;
+    }
+  }
+  p {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 16px;
+  }
+  input,
+  .select2-container--default {
+    display: block;
+    border: 1px solid $color-black;
+    border-radius: 5px;
+    height: 40px;
+    width: 100%;
+    margin-bottom: 20px;
+    margin-top: 2px;
+    transition: 0.3s ease-in-out;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  textarea {
+    border: 1px solid $color-black;
+    display: block;
+    width: 100%;
+    height: 136px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    margin-top: 2px;
+    transition: 0.3s ease-in-out;
+    padding-left: 15px;
+    padding-right: 15px;
+    @include media('>small') {
+      height: 225px;
+    }
+  }
+  &.checkbox {
+    display: flex;
+    position: relative;
+    p {
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 16px;
+      max-width: 501px;
+    }
+    input[type='checkbox'] {
+      // display: none;
+      flex: 1 0 20px;
+      max-width: 20px;
+      padding: 0px;
+      width: 20px;
+      height: 20px;
+      display: block;
+      border: 1px solid $color-black;
+      position: relative;
+      border-radius: 5px;
+      margin-right: 10px;
+      transition: 0.3s ease-in-out;
+      &:focus {
+        border: 2px solid $color-primary;
+      }
+      &:checked {
+        background-color: $color-white;
+      }
+      & + span,
+      & + label + span {
+        position: absolute;
+        transform: translate(2px, -2px);
+        &::after {
+          content: url('./assets/img/icons/check.svg');
+          opacity: 0;
+          transition: 0.2s ease-in-out;
+        }
+      }
+      &:checked,
+      &:checked + label {
+        & + span {
+          &::after {
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+  &.error {
+    input,
+    textarea {
+      border: 1px solid $color-secondary;
+    }
+  }
+}
+
+input,
+textarea {
+  outline: none;
+  &:focus {
+    border: 1px solid $color-primary;
+  }
+}
+
+body {
+  padding-top: 101px;
+  @include media('>small') {
+    padding-top: 145px;
+  }
+}
+
+.wp-block-image {
+  @include media('<=small') {
+    width: 100vw;
+    margin-left: -20px;
+    figcaption {
+      padding: 0 20px;
+    }
+  }
+}
+
+.select2 {
+  width: 100% !important;
+  padding: 0px !important;
+  .select2-selection {
+    height: 40px;
+    width: 100%;
+    border: 0px none;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+  }
+  .select2-selection__arrow {
+    height: 36px !important;
+    display: flex;
+    align-items: center;
+    right: 16px !important;
+    &::after {
+      content: '\e901';
+      color: $color-black;
+      font-family: 'icomoon' !important;
+      speak: never;
+      font-style: normal;
+      font-weight: normal;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      transition: 0.3s ease-in-out;
+      font-size: 9px;
+    }
+    b {
+      display: none;
+    }
+  }
+  &.select2-container--open {
+    .select2-selection__arrow {
+      &::after {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}
+
+// label.error {
+//   display: none !important;
+// }
+
+input.error {
+  border-color: $color-secondary !important;
+}
+select.error {
+  .select2-selection {
+    background-color: $color-secondary !important;
+  }
+  & + label + .select2 {
+    border-color: $color-secondary !important;
+  }
+}
+
+article a:not(.btn),
+.dfc__origin__content a,
+.privacy__content a,
+.faq__list__item__body a,
+.awarded__content a {
+  font-weight: 700 !important;
+  color: $color-secondary;
+  text-decoration: underline;
+  @include media('>small') {
+    &:hover {
+      color: $color-primary;
+    }
+  }
+  &::after {
+    content: '\e92e';
+    font-family: 'icomoon2' !important;
+    speak: never;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    font-size: 14px;
+    padding-left: 5px;
+  }
+}
+
+.single__body__head a {
+  text-decoration: none !important;
+  &::after {
+    display: none;
+  }
+}

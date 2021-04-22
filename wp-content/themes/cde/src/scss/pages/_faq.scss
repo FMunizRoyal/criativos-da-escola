@@ -1,0 +1,160 @@
+.page-template-faq {
+  overflow-x: hidden;
+}
+
+.faq {
+  margin-bottom: 75px;
+  position: relative;
+  @include media('>small') {
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: -1;
+    }
+    &::before {
+      content: url('./assets/img/elements/faq/bg.svg');
+      top: -329px;
+      right: 70px;
+      transform: translateX(75%);
+    }
+    &::after {
+      content: url('./assets/img/elements/faq/line.svg');
+      bottom: 150px;
+      left: 0px;
+      transform: translateX(-78%);
+    }
+  }
+  .dropdown__selected {
+    @include media('<=small') {
+      height: 50px;
+    }
+  }
+  &__nav {
+    display: flex;
+    margin-bottom: 40px;
+    li {
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #979797;
+      border-radius: 40px;
+      margin-right: 40px;
+      cursor: pointer;
+      button {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 900;
+        border: 0px none;
+        appearance: none;
+        background-color: transparent;
+        transition: 0.3s ease-in-out;
+      }
+      &:last-child {
+        margin-right: 0px;
+      }
+      &:not(.active):hover {
+        button {
+          color: $color-secondary;
+        }
+      }
+      &.active {
+        background-color: $color-secondary;
+        border-color: $color-secondary;
+        button {
+          color: $color-white;
+        }
+      }
+    }
+  }
+
+  &__wrapper {
+    display: relative;
+    border-top: 1px solid #c6c6c6;
+  }
+
+  &__list {
+    display: none;
+    &.active {
+      display: block;
+    }
+    &__item {
+      border-bottom: 1px solid #c6c6c6;
+      &__head {
+        padding: 18px 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        @include media('>small') {
+          padding: 18px 20px 24px 45px;
+        }
+        // &::after {
+        //   content: '\e901';
+        //   color: #ec4359;
+        //   font-family: 'icomoon' !important;
+        //   speak: never;
+        //   font-style: normal;
+        //   font-weight: normal;
+        //   font-variant: normal;
+        //   text-transform: none;
+        //   line-height: 1;
+        //   @include media('<=small') {
+        //     font-size: 10px;
+        //   }
+        // }
+        button {
+          appearance: none;
+          border: 0px none;
+          transition: 0.3s ease-in-out;
+          i {
+            &::after {
+              @include media('<=small') {
+                font-size: 10px;
+              }
+            }
+          }
+        }
+        h3 {
+          font-size: 16px;
+          line-height: 25px;
+          color: $color-primary;
+          max-width: 732px;
+          font-weight: 400;
+          padding-right: 16px;
+          @include media('>small') {
+            padding-right: initial;
+            font-size: 22px;
+            line-height: 37px;
+          }
+        }
+      }
+      &__body {
+        max-width: 838px;
+        max-height: 0;
+        transition: 0.5s ease-in-out;
+        overflow: hidden;
+        @include media('>small') {
+          padding-left: 90px;
+        }
+        p {
+          font-size: 16px;
+          line-height: 26px;
+        }
+      }
+      &.active {
+        .faq__list__item__head {
+          button {
+            transform: rotate(180deg);
+          }
+        }
+        .faq__list__item__body {
+          padding-bottom: 37px;
+          max-height: 1000px;
+        }
+      }
+    }
+  }
+}

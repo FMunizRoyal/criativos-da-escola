@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+
+<head>
+	<meta charset="<?php bloginfo('charset'); ?>">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+	<meta property="og:site_name" content="Criativos da Escola" />
+	<meta property="og:title" content="Criativos da Escola" />
+	<meta property="og:description" content="">
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
+	<meta name="twitter:title" content="Criativos da Escola" />
+	<meta name="twitter:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
+	<meta name="twitter:card" content="summary" />
+
+	<link rel="icon" type="image/png" sizes="32x32"
+		href="<?= get_template_directory_uri(); ?>/assets/img/favico-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16"
+		href="<?= get_template_directory_uri(); ?>/assets/img/favico-16x16.png">
+	
+	<link rel="preconnect" href="https://fonts.gstatic.com">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+ <!-- Load Facebook SDK for JavaScript -->
+ <div id="fb-root"></div>
+  <script>(function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.6";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));</script>
+	<script>
+		var baseUrl = '<?= get_template_directory_uri(); ?>';
+		var baseAdmin = '<?= admin_url('admin-ajax.php '); ?>';
+	</script>
+	<?php wp_head(); ?>
+
+</head>
+
+<body <?php body_class(); ?>>
+	<header class="header" id="a11y_menuPrincipal">
+		<a href="<?= home_url(); ?>" tabindex="1" class="header__logo">
+			<img src="<?= get_template_directory_uri(); ?>/assets/img/logo-cde.svg" alt="Logo Criativos da Escola">
+		</a>
+		<section class="header__topbar">
+			<div class="header__topbar__wrapper">
+				<a href="" target="_blank"  tabindex="2" class="desafio btn btn--primary btn--small btn--uppercase">Ir para o desafio 2020</a>
+				<?php include(locate_template('/inc/components/search.php'));?>
+				<ul class="header__topbar__social">
+					<?php include(locate_template('/inc/parts/social.php'));?>
+				</ul>
+			</div>
+		</section>
+		<section class="header__mobile-bar">
+			<a href="" class="header__mobile-bar__btn">
+				<img src="<?= get_template_directory_uri(); ?>/assets/img/icons/menu.svg" alt="botão menu">
+			</a>
+		</section>
+		<nav class="header__menu">
+			<div class="header__menu__mobile-head hide-desk">
+				<img src="<?= get_template_directory_uri(); ?>/assets/img/logo-cde-mobile.svg" alt="Logo Criativos da Escola" class="logo">
+				<a href="" class="header__mobile-bar__btn">
+					<img src="<?= get_template_directory_uri(); ?>/assets/img/icons/closem.svg" alt="botão fechar">
+				</a>
+			</div>
+			<div class="header__menu__search hide-desk">
+				<?php include(locate_template('/inc/components/search.php'));?>
+			</div>
+			<div class="header__menu__wrapper">
+				<?php include(locate_template('/inc/parts/menu.php'));?>
+				<a href="<?= home_url(); ?>/o-criativos/design-for-change/" target="_blank" class="header__menu__dfc">
+					<img src="<?= get_template_directory_uri(); ?>/assets/img/logo-dfc.svg" alt="logo design for change" class="dfc"/>
+				</a>
+			</div>
+		</nav>
+	</header>
+	

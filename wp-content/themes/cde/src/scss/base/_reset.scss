@@ -1,0 +1,62 @@
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+}
+
+body {
+  margin-bottom: initial !important;
+  &.search {
+    margin-right: initial;
+  }
+}
+
+input {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+img {
+  max-width: 100%;
+}
+
+.hide-desk {
+  @include media('>=tablet') {
+    display: none !important;
+  }
+}
+
+.hide-mobile {
+  @include media('<tablet') {
+    display: none !important;
+  }
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s ease-in-out;
+}
+
+#acc-scroll-to-top {
+  display: none !important;
+}
+
+.acessivel_navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  @include media('<tablet') {
+    display: none !important;
+  }
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+  padding-right: 40px;
+}
