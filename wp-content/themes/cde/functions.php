@@ -305,6 +305,34 @@ function getAllProject()
 add_action('wp_ajax_getAllProject', 'getAllProject');
 add_action('wp_ajax_nopriv_getAllProject', 'getAllProject');
 
+function loadMoreProjects()
+{   
+    $page = $_GET['page'];
+    $url = 'https://inscricoes.criativosdaescola.com.br/api/projects/list?page='.$page;
+    header("Content-Type: text/html; charset=utf-8");
+    $response = file_get_contents($url);
+    $response = json_decode($response);
+    $allPosts = $response->data;
+
+    $posts = [];
+    $rand = [];
+    $aux = count($allPosts);
+    while($aux > count($rand)){
+        $randInt = random_int(0, $aux - 1);
+        if(!in_array($randInt, $rand)){
+            array_push($rand, $randInt);
+            array_push($posts, $allPosts[$randInt]);
+        }
+    }
+    for($i=0; $i < count($posts); $i++){
+        include(locate_template('/inc/components/post-project.php'));
+    }
+
+    die();
+}
+add_action('wp_ajax_loadMoreProjects', 'loadMoreProjects');
+add_action('wp_ajax_nopriv_loadMoreProjects', 'loadMoreProjects');
+
 function getIDS($posts){
     $ids = [];
     

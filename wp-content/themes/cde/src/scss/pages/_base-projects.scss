@@ -65,6 +65,10 @@
       @include media('>small') {
         grid-template-columns: repeat(3, 1fr);
       }
+      &__loadmore {
+        text-align: center;
+        margin: 40px 0 0;
+      }
     }
   }
 }

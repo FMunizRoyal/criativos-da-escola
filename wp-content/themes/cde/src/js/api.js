@@ -1,6 +1,7 @@
 var modal = require('./modal');
 module.exports = {
   init: ($) => {
+    let pageNumber = 1
     const page = $('.base-projects')
     const state = {
       url: 'https://inscricoes.criativosdaescola.com.br/api/projects',
@@ -15,7 +16,8 @@ module.exports = {
         ods: page.find('.select2-ods'),
         course_years: page.find('.select2-course_years'),
         schools: page.find('.select2-schools'),
-      }
+      },
+      btnLoad: $('.base-projects__posts__grid__loadmore a'),
     }
 
     if (page.length) {
@@ -79,7 +81,38 @@ module.exports = {
         filters('#search', 's')
       })
 
+      if (state.btnLoad.length) {
+        state.btnLoad.click((e) => {
+          e.preventDefault();
+          pageNumber = pageNumber + 1;
+          let url = baseAdmin + '?page=' + pageNumber + '&action=loadMoreProjects';
+
+          $.ajax({
+            url: url.replace(/\s/g, ''),
+            type: "get",
+            data: {
+              action: 'loadMoreProjects'
+            },
+            success: function success(data) {
+              var $data = $(data);
+              if ($data.length) {
+                state.grid.append($data);
+                if ($data.length < 9) {
+                  state.btnLoad.hide()
+                }
+              } else {
+                state.btnLoad.hide()
+              }
+            },
+            error: function error(jqXHR, textStatus, errorThrown) {
+              console.log(textStatus, errorThrown);
+            }
+          });
+        })
+      }
+
     }
+
     function formatResult(arr) {
       let newArr = []
       arr.map((obj) => {
@@ -111,8 +144,12 @@ module.exports = {
               if ($data.length) {
                 state.grid.html($data);
                 modal.init($);
+                if ($data.length < 9) {
+                  state.btnLoad.hide()
+                }
               } else {
                 state.grid.html('<p class="empty">Nenhum projeto encontrado</p>');
+                state.btnLoad.hide()
               }
             },
             error: (jqXHR, textStatus, errorThrown) => {
@@ -130,6 +167,7 @@ module.exports = {
         let selects = page.find('select')
         page.find('#search').val('')
         selects.select2('val', '[]');
+        state.params = [];
         module.exports.project($)
       })
     }

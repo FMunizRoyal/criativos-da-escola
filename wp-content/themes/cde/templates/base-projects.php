@@ -78,6 +78,9 @@ get_header();
     <div class="container">
       <div class="base-projects__posts__grid">
       </div>
+      <div class="base-projects__posts__grid__loadmore">
+        <a href="" class="btn btn--primary" data-loadmore="project">Carregar mais projetos</a>
+      </div>
     </div>
   </div>
 
