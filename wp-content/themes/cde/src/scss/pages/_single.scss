@@ -243,6 +243,7 @@ body.single {
         }
         ul {
           display: flex;
+          list-style: none !important;
           li {
             margin-right: 15px;
             &:last-child {
@@ -363,6 +364,24 @@ body.single {
           margin: 0px auto 40px;
         }
       }
+      ul,
+      ol {
+        max-width: 534px;
+        margin: 0px auto 40px;
+        padding-left: 20px;
+        li {
+          margin-bottom: 10px;
+          &:last-child {
+            margin-bottom: initial;
+          }
+        }
+      }
+      ul {
+        list-style: disc;
+      }
+      ol {
+        list-style: decimal;
+      }
       img {
         height: inherit;
       }
@@ -411,6 +430,11 @@ body.single {
       @include media('<=small') {
         width: 100vw;
         margin-left: -20px;
+      }
+      @include media('>small') {
+        &--single {
+          margin-top: -440px;
+        }
       }
       &__item {
         margin-bottom: 38px;

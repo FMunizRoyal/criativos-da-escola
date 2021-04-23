@@ -26,12 +26,12 @@ module.exports = {
       }).change((e) => {
         filters(e, 'state');
       })
-      // state.field.course_years.select2({
-      //   placeholder: 'Etapa de Ensino',
-      //   data: formatResult(resp.course_years),
-      // }).change((e) => {
-      //   filters(e, 'course_years');
-      // })
+      state.field.course_years.select2({
+        placeholder: 'Etapa de Ensino',
+        data: formatResult(resp.course_years),
+      }).change((e) => {
+        filters(e, 'course_years');
+      })
       state.field.schools.select2({
         placeholder: 'Escola/Organização',
         data: formatResult(resp.schools),

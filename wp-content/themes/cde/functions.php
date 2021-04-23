@@ -66,6 +66,15 @@ function checkSituation($id){
 
     return $data;
 }
+
+function my_posts_where( $where ) {
+	
+	$where = str_replace("meta_key = 'escolas_$", "meta_key LIKE 'escolas_%", $where);
+	return $where;
+}
+
+add_filter('posts_where', 'my_posts_where');
+
 function getPostHistories()
 {
     $page = (isset($_REQUEST['pageNumber'])) ? $_REQUEST['pageNumber'] : 0;
@@ -82,7 +91,6 @@ function getPostHistories()
         $args_posts['s'] = $search;
     }   
 
-
     $args_posts['paged'] = $page;
     $args_posts['post_type'] = 'historia';
     $args_posts['posts_per_page'] = 3;
@@ -96,24 +104,27 @@ function getPostHistories()
         $args_posts['tax_query'][1]['field'] = 'slug';
         $args_posts['tax_query'][1]['terms'] = $themes;
     }
+    $args_posts['meta_query'] = array();
+    $args_posts['meta_query']['relation'] = 'AND';
     if(!empty($course_years) && $course_years !== 'null'){
-        // $args_posts['tax_query'][2] = array();
-        // $args_posts['tax_query'][2]['taxonomy'] = 'etapa_ensino';
-        // $args_posts['tax_query'][2]['field'] = 'slug';
-        // $args_posts['tax_query'][2]['terms'] = $course_years;
         $arr = explode(",", str_replace(array('[',']'), "", $course_years));
         $args_posts['meta_query'][4] = array();
         $args_posts['meta_query'][4]['relation'] = 'OR';
-
+        $arrFormat = [];
         for($i=0; $i < count($arr); $i++){
-            $args_posts['meta_query'][4][$i] = array();
-            $args_posts['meta_query'][4][$i]['key'] = 'course_years';
-            $args_posts['meta_query'][4][$i]['value'] = $arr[$i];
-            $args_posts['meta_query'][4][$i]['compare'] = 'LIKE';
+            $val = intval($arr[$i]);
+            if($val === 2 || $val === 7 || $val === 11){
+                array_push($arrFormat, $arr[$i]);
+            }
+        }
+        for($j=0; $j < count($arrFormat); $j++){
+            $arr2 = array();
+            $arr2['key'] = 'course_years';
+            $arr2['value'] = '"'.$arrFormat[$j].'"';
+            $arr2['compare'] = 'LIKE';
+            array_push($args_posts['meta_query'][4], $arr2);
         }
     }
-    $args_posts['meta_query'] = array();
-    $args_posts['meta_query']['relation'] = 'AND';
 
     if(!empty($ods) && $ods !== 'null'){
         $args_posts['meta_query'][1] = array();
@@ -123,18 +134,19 @@ function getPostHistories()
     }
     if(!empty($state) && $state !== 'null'){
         $args_posts['meta_query'][2] = array();
-        $args_posts['meta_query'][2]['key'] = 'escolas_%_estado';
+        $args_posts['meta_query'][2]['key'] = 'escolas_$_estado';
         $args_posts['meta_query'][2]['value'] = $state;
         $args_posts['meta_query'][2]['compare'] = 'LIKE';
     }
     if(!empty($schools) && $schools !== 'null'){
         $args_posts['meta_query'][3] = array();
-        $args_posts['meta_query'][3]['key'] = 'escolas_%_tipo_de_escola';
+        $args_posts['meta_query'][3]['key'] = 'escolas_$_tipo_de_escola';
         $args_posts['meta_query'][3]['value'] = $schools;
         $args_posts['meta_query'][3]['compare'] = 'LIKE';
     }
-    // echo var_dump($args_posts);
 
+
+    // echo var_dump($args_posts);
     $posts =  new WP_Query($args_posts);
     
     if ($posts->have_posts()) {

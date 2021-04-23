@@ -12,7 +12,7 @@ module.exports = {
       state.gallerySingle.addClass('owl-carousel')
       state.gallerySingle.owlCarousel({
         dots: true,
-        loop: true,
+        loop: false,
         nav: false,
         center: true,
         autoWidth: true,

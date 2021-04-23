@@ -85,20 +85,20 @@ $etapa_de_ensino = get_terms(
             <button type="submit"><i class="icon-search"></i></button>
           </label>
           <span class="filter__button hide-desk"></span>
-          <!-- <label class="dropdown">
+          <label class="dropdown">
             <select name="" class="select2-course_years">
               <option></option>
             </select>
-          </label> -->
+          </label>
 
-          <label class="dropdown">
+          <!-- <label class="dropdown">
             <select name="" class="select2" data-filter="course_years"  data-placeholder="Etapa de Ensino">
               <option selected class="placeholdered" value=""></option>
               <?php foreach($etapa_de_ensino as $etapa_de_ensino): ?>
                 <option value="<?=$etapa_de_ensino->slug ?>"><?=$etapa_de_ensino->name ?></option>
               <?php endforeach ?>
             </select>
-          </label>
+          </label> -->
           <label class="dropdown">
             <select name="" class="select2-schools">
               <option></option>

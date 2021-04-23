@@ -1,5 +1,7 @@
 <?php 
-    $status = get_the_terms(get_the_ID(), 'histories_status'); 
+    $status = get_term_by('id', get_field('project_status', get_the_ID()), 'histories_status'); 
+
+    // echo var_dump($status);
 ?>
 
 <section class="post-history">
@@ -8,9 +10,9 @@
             <img src="<?= get_the_post_thumbnail_url($post->ID); ?>" alt="">
             <?php if(!empty($status)): ?>
             <figcaption>
-                <?php $icone = get_field('icone', $status[0]->taxonomy . '_' . $status[0]->term_id); ?>
-                <img src="<?= $icone['url'] ?>" alt="<?= $status[0]->name; ?>">
-                <p><?= $status[0]->name; ?></p>
+                <?php $icone = get_field('icone', $status->taxonomy . '_' . $status->term_id); ?>
+                <img src="<?= $icone['url'] ?>" alt="<?= $status->name; ?>">
+                <p><?= $status->name; ?></p>
             </figcaption>
             <?php endif; ?>
         </figure>

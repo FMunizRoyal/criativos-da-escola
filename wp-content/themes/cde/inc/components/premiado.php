@@ -26,13 +26,13 @@
           <div class="dropdown hide-desk">
             <p class="dropdown__selected"><?= $groups[0]['g_itens'][0]['cidade_uf']; ?></p>
             <ul class="dropdown__list">
-              <?php foreach ($groups as $group ) : the_row(); ?>
+              <?php foreach ($groups as $key => $group ) : ?>
                 <?php if($group['g_titulo']): ?>
                   <li><p><?= $group['g_titulo']; ?></p></li>
                 <?php endif; ?>
-                <?php $itens = $groups[0]['g_itens']; ?>
-                <?php if($itens): ?>
-                  <?php  foreach ($itens as $item) : the_row(); ?>
+                <?php $itens = $groups[$key]['g_itens'];  ?>
+                <?php if($itens):?>
+                  <?php  foreach ($itens as $item) :  ?>
                     <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
                   <?php endforeach; ?>
                 <?php endif; ?>
@@ -46,15 +46,15 @@
             <span class="next"></span>
           </div>
           <aside class="awarded__list__nav hide-mobile">
-            <?php  $i = 0; foreach ($groups as $group ) : the_row(); ?>
+            <?php  $i = 0; foreach ($groups as $key=> $group ) : ?>
               <div class="awarded__list__nav__item ">
                 <?php if($group['g_titulo']): ?>
                   <p><?= $group['g_titulo']; ?></p>
                 <?php endif; ?>
-                <?php $itens = $groups[0]['g_itens']; ?>
+                <?php $itens = $groups[$key]['g_itens']; ?>
                 <?php if($itens): ?>
                   <ul>
-                    <?php  foreach ($itens as $item) : the_row(); ?>
+                    <?php  foreach ($itens as $item) :?>
                       <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
                     <?php $i++; endforeach; ?>
                   </ul>
@@ -64,8 +64,8 @@
           </aside>
         </div>
         <section class="awarded__list__content">
-          <?php  $j = 0;  foreach ($groups as $group ) : the_row();?>
-            <?php $itens = $groups[0]['g_itens']; ?>
+          <?php  $j = 0;  foreach ($groups as $key=> $group ) : the_row();?>
+            <?php $itens = $groups[$key]['g_itens']; ?>
             <?php  foreach ($itens as $item) : the_row(); ?>
               <article class="awarded__list__content__item <?= $j == 0 ? 'active' : ''?>" data-award-content="<?= $item['cidade_uf']; ?>">
                 <figure>

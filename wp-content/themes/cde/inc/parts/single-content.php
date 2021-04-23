@@ -1,4 +1,15 @@
-<?php $postID = $post->ID; ?>
+<?php 
+  $postID = $post->ID;
+
+  $argsDesafio = array(
+    'post_type' => 'opcoes',
+    'name'        => 'desafio',
+    'post_status' => 'publish',
+    'numberposts' => 1
+  );
+  $optionsDesafio = get_posts($argsDesafio);
+  $idDesafio = $optionsDesafio[0]->ID;
+?>
 <section class="single">
   <div class="container">
     <?php if(is_singular('projetos-pelo-mundo') || is_singular('historia')): ?>
@@ -100,7 +111,7 @@
         </div>
       </div>
     <?php else: ?>
-      <div class="single__head  <?= !get_option('ad_check') ? 'single__head--single': ''?>">
+      <div class="single__head">
         <?php $image = get_field('s_destaque', $post->ID) ?>
         <figure>
             <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
@@ -145,7 +156,7 @@
           <?php endif; ?>
 
         </article>
-        <aside class="aside">
+        <aside class="aside <?= !get_field('od_ativo', $idDesafio) && !is_singular('projetos-pelo-mundo') && !is_singular('historia') ? 'aside--single': ''?>">
           <?php if(is_singular('projetos-pelo-mundo') || is_singular('historia')): ?>
             <?php if(get_field('project_id')): ?>
               <div class="aside__item aside__item--desafio hide-mobile">

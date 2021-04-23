@@ -17,18 +17,20 @@ module.exports = {
             margin: 24,
             nav: true,
             loop: true,
+            autoWidth: true,
+            items: 1,
             navElement: 'button',
             navText: ["<i class='icon-arrow-white'></i>", "<i class='icon-arrow-white'></i>"],
-            responsive: {
-              0: {
-                items: 1
-              },
-              769: {
-                items: 3,
-                animateIn: 'fadeIn',
-                animateOut: 'fadeOut',
-              }
-            }
+            // responsive: {
+            //   0: {
+            //     items: 1
+            //   },
+            //   769: {
+            //     items: 3,
+            //     animateIn: 'fadeIn',
+            //     animateOut: 'fadeOut',
+            //   }
+            // }
           });
         }
       }

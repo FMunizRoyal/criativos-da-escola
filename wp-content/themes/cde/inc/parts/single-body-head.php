@@ -1,7 +1,7 @@
 <?php setup_postdata($post); ?>
 <div class="single__body__head">
   <?php if(!is_page_template('templates/regulation.php')): ?>
-    <p><?= get_the_modified_time('d/m/Y', $post->ID); ?> - Por <?= get_the_author() ?></p>
+    <p><?= get_the_date('d/m/Y', $post->ID); ?> - Por <?= get_the_author() ?></p>
   <?php endif; ?> 
   <div class="single__body__head__share">
     <p>Compartilhe esta publicação:</p>

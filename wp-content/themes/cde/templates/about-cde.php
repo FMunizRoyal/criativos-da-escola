@@ -45,7 +45,7 @@ get_header();
               <ul>
                 <li>
                   <?php $image = get_field('p_institucional'); ?>
-                  <img src="<?= $image['sizes']['thumbnail'] ?>" alt="<?= $image['alt'] ?>" >
+                  <img src="<?= $image['url']?>" alt="<?= $image['alt'] ?>" >
                 </li>
               </ul>
             </div>
@@ -56,7 +56,7 @@ get_header();
                   <?php  while (have_rows('rede_de_ensino') ) : the_row(); ?>
                     <li>
                       <?php $image = get_sub_field('logo') ?>
-                      <img src="<?= $image['sizes']['thumbnail'] ?>" alt="<?= $image['alt'] ?>" >
+                      <img src="<?= $image['url'] ?>" alt="<?= $image['alt'] ?>" >
                     </li>
                   <?php endwhile; ?>
                 </ul>
