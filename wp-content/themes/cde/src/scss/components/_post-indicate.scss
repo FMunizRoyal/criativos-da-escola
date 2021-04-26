@@ -108,4 +108,15 @@
       }
     }
   }
+  &--artigo {
+    h4,
+    a {
+      color: #55c7df;
+    }
+    svg {
+      path {
+        fill: #55c7df;
+      }
+    }
+  }
 }
