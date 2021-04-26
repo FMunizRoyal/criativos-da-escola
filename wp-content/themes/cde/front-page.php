@@ -11,8 +11,10 @@
                 <div class="home__banner__item__text">
                     <div class="home__banner__item__text__wrapper">
                         <h2><?= $featured->post_title; ?></h2>
-                        <?php if(!empty($featured->post_excerpt)): ?>
+                        <?php if(!empty($featured->post_excerpt) && get_post_type($featured->ID) !== 'historia'): ?>
                             <p><?= $featured->post_excerpt; ?></p>
+                        <?php elseif(get_post_type($featured->ID) === 'historia' && !empty(get_field('resumo', $featured->ID))): ?>
+                            <p><?= get_field('resumo', $featured->ID); ?></p>
                         <?php endif; ?>
                         <a href="<?= get_permalink($featured->ID)?>" class="btn btn--white">Ver mais</a>
                     </div>
