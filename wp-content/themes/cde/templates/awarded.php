@@ -2,7 +2,7 @@
 /* Template Name: Premiados */
 get_header();
 
- $idsAwardeds = get_field('premiados');
+$idsAwardeds = get_field('premiados');
 $awardeds = get_posts(array(
   'post_type' => 'premiado',
   'include' => $idsAwardeds,
@@ -43,7 +43,8 @@ $firstAwarded =  $awardeds[0]->ID;
     <?php 
       $args = array(
         'post_type' => 'premiado',
-        'posts_per_page' => 1,     
+        'include' => $awardeds[0]->ID,
+        'posts_per_page' => 1,    
       );
       $posts = get_posts($args);
       foreach($posts as $post):

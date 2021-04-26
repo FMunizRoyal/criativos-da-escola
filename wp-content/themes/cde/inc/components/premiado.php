@@ -46,6 +46,7 @@
             <span class="next"></span>
           </div>
           <aside class="awarded__list__nav hide-mobile">
+            <div class="awarded__list__nav__wrapper">
             <?php  $i = 0; foreach ($groups as $key=> $group ) : ?>
               <div class="awarded__list__nav__item ">
                 <?php if($group['g_titulo']): ?>
@@ -61,6 +62,7 @@
                 <?php endif; ?>
               </div>
             <?php endforeach; ?>
+            </div>
           </aside>
         </div>
         <section class="awarded__list__content">

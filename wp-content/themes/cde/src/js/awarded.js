@@ -27,6 +27,7 @@ module.exports = {
     const state = {
       nav: $('.awarded__list__carrossel__nav span'),
       panel: $('.awarded__list__nav'),
+      wrapper: $('.awarded__list__nav__wrapper'),
       size: 551
     }
     let scroll = 0
@@ -40,7 +41,7 @@ module.exports = {
         if ($(e.target).hasClass('prev') && scroll > 0) {
           panelScroll(scroll - state.size)
         }
-        if ($(e.target).hasClass('next') && scroll < state.panel.height()) {
+        if ($(e.target).hasClass('next') && scroll + state.size < state.wrapper.height()) {
           panelScroll(scroll + state.size)
         }
       })
