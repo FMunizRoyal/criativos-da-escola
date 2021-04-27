@@ -15,7 +15,7 @@ get_header();
           </div>
           <div class="join__grid__item__image">
             <?php $image = get_sub_field('imagem') ?>
-            <img src="<?= $image['sizes']['medium'] ?>" alt="<?= $image['alt'] ?>" >
+            <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
           </div>
           <div class="join__grid__item__content">
             <?= get_sub_field('texto') ?>

@@ -11,6 +11,7 @@ module.exports = {
         dots: false,
         items: 1,
         nav: true,
+        autoHeight: true,
         navElement: 'button',
         navText: ["<i class='icon-arrow-white'></i>", "<i class='icon-arrow-white'></i>"],
         animateIn: 'fadeIn',

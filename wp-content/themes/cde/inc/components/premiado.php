@@ -32,8 +32,8 @@
                 <?php endif; ?>
                 <?php $itens = $groups[$key]['g_itens'];  ?>
                 <?php if($itens):?>
-                  <?php  foreach ($itens as $item) :  ?>
-                    <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
+                  <?php  foreach ($itens as $id => $item) :  ?>
+                    <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $group['g_titulo'].'-'.$id.'-'.$item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
                   <?php endforeach; ?>
                 <?php endif; ?>
               <?php endforeach; ?>
@@ -55,8 +55,8 @@
                 <?php $itens = $groups[$key]['g_itens']; ?>
                 <?php if($itens): ?>
                   <ul>
-                    <?php  foreach ($itens as $item) :?>
-                      <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
+                    <?php  foreach ($itens as $id => $item) :?>
+                      <li class="<?= $i == 0 ? 'active' : ''?>" data-award="<?= $group['g_titulo'].'-'.$id.'-'.$item['cidade_uf']; ?>"><?= $item['cidade_uf']; ?></li>
                     <?php $i++; endforeach; ?>
                   </ul>
                 <?php endif; ?>
@@ -68,8 +68,8 @@
         <section class="awarded__list__content">
           <?php  $j = 0;  foreach ($groups as $key=> $group ) : the_row();?>
             <?php $itens = $groups[$key]['g_itens']; ?>
-            <?php  foreach ($itens as $item) : the_row(); ?>
-              <article class="awarded__list__content__item <?= $j == 0 ? 'active' : ''?>" data-award-content="<?= $item['cidade_uf']; ?>">
+            <?php  foreach ($itens as $id => $item) : the_row(); ?>
+              <article class="awarded__list__content__item <?= $j == 0 ? 'active' : ''?>" data-award-content="<?= $group['g_titulo'].'-'.$id.'-'.$item['cidade_uf']; ?>">
                 <figure>
                   <?php $image = $item['g_imagem'] ?>
                   <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >

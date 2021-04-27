@@ -1,3 +1,4 @@
+var faq = require('./faq');
 module.exports = {
   init: ($) => {
     const state = {
@@ -92,6 +93,7 @@ module.exports = {
         complete: () => {
           module.exports.premiados($)
           module.exports.scroll($)
+          faq.dropdown($)
         },
         error: (jqXHR, textStatus, errorThrown) => {
           console.log(textStatus, errorThrown);
@@ -182,5 +184,5 @@ module.exports = {
 
       return estados[uf]
     }
-  }
+  },
 }
