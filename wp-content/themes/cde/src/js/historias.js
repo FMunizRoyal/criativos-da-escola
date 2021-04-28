@@ -52,7 +52,7 @@ module.exports = {
       e.preventDefault()
       state.filters.select2('val', '[]');
       clear()
-      getPosts('')
+      getPosts()
     })
 
     state.filters.change((e) => {
@@ -61,18 +61,19 @@ module.exports = {
       let slug = $(e.target).data('filter')
       state.params[slug] = value
 
-      for (var x in state.params) {
-        link += `${x}=${state.params[x]}&`
-      }
       if (value !== null) {
-        getPosts(link)
-        getLoad(link)
+        getPosts()
+        getLoad()
       }
 
     })
 
-    function getPosts(link) {
+    function getPosts() {
       let url = ''
+      let link = ''
+      for (var x in state.params) {
+        link += `${x}=${state.params[x]}&`
+      }
       if (link !== '') {
         url = baseAdmin + '?' + link + '& action=getPostHistories'
       } else {
@@ -86,7 +87,12 @@ module.exports = {
           let $data = $(data);
           if ($data.length) {
             state.postContainer.html($data);
-            state.btnLoad.show()
+            console.log($data.length)
+            if ($data.length >= 3) {
+              state.btnLoad.show()
+            } else {
+              state.btnLoad.hide()
+            }
           } else {
             state.postContainer.html('<p class="empty">Nenhuma história encontrada</p>');
             state.btnLoad.hide()
@@ -141,6 +147,7 @@ module.exports = {
     function clear() {
       state.btnClear.click((e) => {
         e.preventDefault()
+        state.params = []
         let selects = page.find('select')
         let options = page.find('select').find(':selected')
         pageNumber = 0
@@ -151,11 +158,15 @@ module.exports = {
       })
     }
 
-    function getLoad(link) {
+    function getLoad() {
       state.btnLoad.click((e) => {
         e.preventDefault();
         pageNumber = pageNumber + 1;
-        let url = ''
+        let url = '';
+        let link = '';
+        for (var x in state.params) {
+          link += `${x}=${state.params[x]}&`
+        }
         if (link !== '') {
           url = baseAdmin + '?pageNumber=' + pageNumber + '&' + link + '& action=getPostHistories'
         } else {

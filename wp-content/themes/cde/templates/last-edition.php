@@ -9,12 +9,12 @@ $editions = get_posts(array(
 ));
 
 $firstColor = get_field('cor_do_ano', $editions[0]->ID);
-if($_GET['year']){
+if($_GET['ano']){
   $getArgs = array(
     'post_type' => 'edicoes-anteriores',
     'posts_per_page' => 1,     
     'meta_key'		=> 'ea_legenda',
-    'meta_value'	=> $_GET['year']
+    'meta_value'	=> $_GET['ano']
   );
   $getPost = get_posts($getArgs);
   $firstColor = get_field('cor_do_ano', $getPost[0]->ID);
@@ -33,7 +33,7 @@ if($_GET['year']){
       <div class="dropdown">
         <p class="dropdown__selected">
           <?= 
-            $_GET['year'] ? get_field('ea_legenda', $getPost[0]->ID): get_field('ea_legenda', $editions[0]->ID)
+            $_GET['ano'] ? get_field('ea_legenda', $getPost[0]->ID): get_field('ea_legenda', $editions[0]->ID)
           ?>
         </p>
         <ul class="dropdown__list">
@@ -61,7 +61,7 @@ if($_GET['year']){
             setup_postdata($post);
             $cor = get_field('cor_do_ano', $post->ID);
         ?>
-        <li class="<?= $_GET['year'] ? $post->ID === $getPost[0]->ID : $i === 0 ? 'active' : '' ;?>" data-cor="<?= $cor ?>" data-edition="<?=  $post->ID ?>">
+        <li class="<?= $_GET['ano'] ? $post->ID === $getPost[0]->ID : $i === 0 ? 'active' : '' ;?>" data-cor="<?= $cor ?>" data-edition="<?=  $post->ID ?>">
           <button><figure style="border-color: <?= $cor ?>" >
             <img src="<?= get_the_post_thumbnail_url($post->ID); ?>" alt="">
           </figure></button>

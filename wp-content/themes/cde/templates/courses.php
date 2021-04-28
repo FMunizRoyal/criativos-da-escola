@@ -50,7 +50,7 @@ get_header();
                 <section class="courses__completed__list__item">
                   <h3><?= get_sub_field('titulo') ?></h3>
                   <hr>
-                  <p>Parceiros na realização do curso</p>
+                  <p>Redes e/ou organizações que já realizaram o curso</p>
                   <div class="courses__completed__list__item__partners">
                     <ul>
                       <?php  while (have_rows('parceiros') ) : the_row(); ?>
@@ -80,7 +80,7 @@ get_header();
       <div class="single-project__gallery__list">
         <?php  while (have_rows('fotos') ) : the_row(); ?>
           <figure>
-            <?php $image = get_sub_field('foto') ?>
+            <?php $image = get_sub_field('foto'); ?>
             <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
             <?php if(!empty($image['caption'])): ?>
               <figcaption><?= $image['caption']; ?></figcaption>

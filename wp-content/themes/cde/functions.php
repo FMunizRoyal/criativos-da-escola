@@ -127,10 +127,10 @@ function getPostHistories()
     }
 
     if(!empty($ods) && $ods !== 'null'){
-        $args_posts['meta_query'][1] = array();
-        $args_posts['meta_query'][1]['key'] = 'ods';
-        $args_posts['meta_query'][1]['value'] = $ods;
-        $args_posts['meta_query'][1]['compare'] = 'LIKE';
+        $args_posts['tax_query'][1] = array();
+        $args_posts['tax_query'][1]['taxonomy'] = 'ods';
+        $args_posts['tax_query'][1]['field'] = 'id';
+        $args_posts['tax_query'][1]['terms'] = $ods;
     }
     if(!empty($state) && $state !== 'null'){
         $args_posts['meta_query'][2] = array();
@@ -148,7 +148,6 @@ function getPostHistories()
 
     // echo var_dump($args_posts);
     $posts =  new WP_Query($args_posts);
-    
     if ($posts->have_posts()) {
         while ($posts->have_posts()) {
             $posts->the_post();
@@ -307,8 +306,50 @@ add_action('wp_ajax_nopriv_getAllProject', 'getAllProject');
 
 function loadMoreProjects()
 {   
+    $link = '';
     $page = $_GET['page'];
-    $url = 'https://inscricoes.criativosdaescola.com.br/api/projects/list?page='.$page;
+    $search = $_REQUEST['s'];
+    $states = $_REQUEST['states'];
+    $years = $_REQUEST['years'];
+    $ods = $_REQUEST['ods'];
+    $themes = $_REQUEST['themes'];
+    $situations = $_REQUEST['situations'];
+    $course_years = $_REQUEST['current_course_years'];
+    $schools = $_REQUEST['schools'];
+
+    if(!empty($search)){
+        $link .= "search=".$search."&";
+    }
+    if(!empty($states)){
+        $link .= "states[]=".$states."&";
+    }
+    if(!empty($years)){
+        $link .= "years[]=".$years."&";
+    }
+    if(!empty($ods)){
+        $link .= "ods[]=".$ods."&";
+    }
+    if(!empty($themes)){
+        $link .= "themes[]=".$themes."&";
+    }
+    if(!empty($situations)){
+        $arr = json_decode($situations);
+        for($i =0; $i < count($arr); $i++){
+            $link .= "situations[]=".$arr[$i]."&";
+        }
+    }
+    if(!empty($course_years)){
+        $arr = json_decode($course_years);
+        for($i =0; $i < count($arr); $i++){
+            $link .= "current_course_years[]=".$arr[$i]."&";
+        }
+    }
+    if(!empty($schools)){
+        $link .= "schools[]=".$schools."&";
+    }
+    $link .= "page=".$page;
+
+    $url = 'https://inscricoes.criativosdaescola.com.br/api/projects/list?'.$link;
     header("Content-Type: text/html; charset=utf-8");
     $response = file_get_contents($url);
     $response = json_decode($response);

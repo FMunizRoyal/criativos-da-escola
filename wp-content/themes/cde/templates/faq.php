@@ -15,7 +15,7 @@ get_header();
           while (have_rows('faq_item')): 
             the_row(); 
         ?>
-          <li data-faq="item<?= $i?>" class="<?= (!$i) ? 'active' : '' ?>"></li>
+          <li data-faq="item<?= $i?>" class="<?= (!$i) ? 'active' : '' ?>"><?= get_sub_field('titulo'); ?></li>
         <?php 
           $i++;
           endwhile;

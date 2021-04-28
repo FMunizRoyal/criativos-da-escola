@@ -292,15 +292,17 @@
       font-size: 40px;
     }
     figure {
-      height: 548px;
+      // height: 548px;
       img {
-        height: 528px;
+        height: calc(548px - 60px);
       }
       figcaption {
         font-size: 14px;
         line-height: 16px;
         color: RGBA(0, 0, 0, 0.5);
         margin-top: 7px;
+        display: block;
+        word-break: break-word;
       }
     }
   }
