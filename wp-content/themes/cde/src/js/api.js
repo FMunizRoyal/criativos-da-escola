@@ -85,7 +85,12 @@ module.exports = {
         state.btnLoad.click((e) => {
           e.preventDefault();
           pageNumber = pageNumber + 1;
-          let url = baseAdmin + '?page=' + pageNumber + '&action=loadMoreProjects';
+
+          let link = ""
+          for (var x in state.params) {
+            link += `${x}=${state.params[x]}&`
+          }
+          let url = baseAdmin + '?page=' + pageNumber + link + '&action=loadMoreProjects';
 
           $.ajax({
             url: url.replace(/\s/g, ''),

@@ -39,14 +39,29 @@
 
 </head>
 
+<?php
+
+$argsDesafio = array(
+	'post_type' => 'opcoes',
+	'name'        => 'desafio',
+	'post_status' => 'publish',
+	'numberposts' => 1
+);
+$optionsDesafio = get_posts($argsDesafio);
+$idDesafio = $optionsDesafio[0]->ID;
+
+?>
+
 <body <?php body_class(); ?>>
 	<header class="header" id="a11y_menuPrincipal">
 		<a href="<?= home_url(); ?>" tabindex="1" class="header__logo">
 			<img src="<?= get_template_directory_uri(); ?>/assets/img/logo-cde.svg" alt="Logo Criativos da Escola">
 		</a>
-		<section class="header__topbar">
+		<section class="header__topbar <?= get_field('od_ativo', $idDesafio) ? '' : 'header__topbar--size' ?>">
 			<div class="header__topbar__wrapper">
-				<a href="" target="_blank"  tabindex="2" class="desafio btn btn--primary btn--small btn--uppercase">Ir para o desafio 2020</a>
+				<?php if(get_field('od_ativo', $idDesafio)): ?>
+					<a href="" target="_blank"  tabindex="2" class="desafio btn btn--primary btn--small btn--uppercase">Ir para o desafio 2021</a>
+				<?php endif; ?>
 				<?php include(locate_template('/inc/components/search.php'));?>
 				<ul class="header__topbar__social">
 					<?php include(locate_template('/inc/parts/social.php'));?>

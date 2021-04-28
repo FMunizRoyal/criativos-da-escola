@@ -10,12 +10,16 @@ module.exports = {
     if (state.gallerySingle.length && state.gallerySingleItens.length > 1) {
       state.gallerySingle.removeClass('single-project__gallery__list--single')
       state.gallerySingle.addClass('owl-carousel')
+      // $(window).load(() => {
       state.gallerySingle.owlCarousel({
         dots: true,
         loop: false,
         nav: false,
         center: true,
         autoWidth: true,
+        lazyLoad: true,
+        navElement: 'button',
+        navText: ["<i class='icon-arrow-white'></i>", "<i class='icon-arrow-white'></i>"],
         // dotsSpeed: 2000,
         responsive: {
           769: {
@@ -28,6 +32,7 @@ module.exports = {
           }
         }
       });
+      // })
     } else {
       state.gallerySingle.addClass('single-project__gallery__list--single')
     }

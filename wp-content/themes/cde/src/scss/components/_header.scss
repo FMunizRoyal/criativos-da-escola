@@ -80,6 +80,17 @@
     @include media('>small') {
       position: initial;
     }
+    &--size {
+      @include media('<=small') {
+        min-height: 51px;
+        .header__topbar__wrapper {
+          display: block !important;
+        }
+        .search {
+          top: 0px !important;
+        }
+      }
+    }
     &__wrapper {
       width: 100%;
       display: flex;
