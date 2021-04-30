@@ -108,7 +108,7 @@
     <section class="single-project__gallery">
       <h2><i class="icon-foto"></i> Galeria de fotos</h2>
       <div class="single-project__gallery__list">
-        <?php for($i = 0; $i < count($post->images); $i++): ?>
+        <?php for($i = 0; $i < count(array_slice($post->images, 0, 5)); $i++): ?>
           <img src="<?= $post->images[$i]->path ?>" alt="<?= $post->images[$i]->name ?>">
         <?php endfor; ?>
       </div>
