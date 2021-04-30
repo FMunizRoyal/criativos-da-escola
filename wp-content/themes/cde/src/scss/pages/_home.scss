@@ -20,6 +20,16 @@
       @include media('>small') {
         grid-template-columns: repeat(2, 1fr);
       }
+      &.left {
+        .home__banner__item__image img {
+          object-position: left;
+        }
+      }
+      &.right {
+        .home__banner__item__image img {
+          object-position: right;
+        }
+      }
       &__text {
         background: url('./assets/img/elements/home/bg-banner.svg') no-repeat;
         background-position-y: bottom;

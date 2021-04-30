@@ -6,7 +6,7 @@
             while (have_rows('featured_posts', get_option('page_on_front')) ) : the_row(); 
             $featured = get_post(get_sub_field('post'));
         ?>
-            <section class="home__banner__item">
+            <section class="home__banner__item <?= get_sub_field('posicao_da_imagem') ?>">
                 <div class="home__banner__item__text">
                     <div class="home__banner__item__text__wrapper">
                         <h2><?= get_sub_field('tipo') === 'internal' ? $featured->post_title : get_sub_field('b_titulo'); ?></h2>
