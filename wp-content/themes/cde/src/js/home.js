@@ -66,7 +66,7 @@ module.exports = {
         }
         if (state.support.length) {
             state.support.addClass('owl-carousel')
-            setTimeout(() => {
+            $(window).load(() => {
                 state.support.owlCarousel({
                     dots: false,
                     items: 1,
@@ -80,7 +80,7 @@ module.exports = {
                     animateIn: 'fadeIn',
                     animateOut: 'fadeOut',
                 });
-            }, 200)
+            })
         }
     }
 }
