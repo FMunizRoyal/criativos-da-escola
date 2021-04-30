@@ -66,7 +66,7 @@
           <label class="checkbox">
             <input type="checkbox" name="accept" >
             <span></span>
-            <p>Autorizo o Criativos a passar minhas informações para a pessoa responsável pela inscrição do projeto.</p>
+            <p>Autorizo o envio de minhas informações para a pessoa responsável pela inscrição do projeto e compreendo que o Criativos não possui responsabilidade no diálogo ou em quaisquer trocas que possam ocorrer a partir desse contato.</p>
           </label>
       </div>
       <div class="modal__form__buttons">
