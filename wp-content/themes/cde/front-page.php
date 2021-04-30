@@ -5,26 +5,38 @@
         <?php  
             while (have_rows('featured_posts', get_option('page_on_front')) ) : the_row(); 
             $featured = get_post(get_sub_field('post'));
-            // var_dump($featured);
         ?>
             <section class="home__banner__item">
                 <div class="home__banner__item__text">
                     <div class="home__banner__item__text__wrapper">
-                        <h2><?= $featured->post_title; ?></h2>
-                        <?php if(!empty($featured->post_excerpt) && get_post_type($featured->ID) !== 'historia'): ?>
-                            <p><?= $featured->post_excerpt; ?></p>
-                        <?php elseif(get_post_type($featured->ID) === 'historia' && !empty(get_field('resumo', $featured->ID))): ?>
-                            <p><?= get_field('resumo', $featured->ID); ?></p>
+                        <h2><?= get_sub_field('tipo') === 'internal' ? $featured->post_title : get_sub_field('b_titulo'); ?></h2>
+                        <?php if(get_sub_field('tipo') === 'internal'): ?>
+                            <?php if(!empty($featured->post_excerpt) && get_post_type($featured->ID) !== 'historia'): ?>
+                                <p><?= $featured->post_excerpt; ?></p>
+                            <?php elseif(get_post_type($featured->ID) === 'historia' && !empty(get_field('resumo', $featured->ID))): ?>
+                                <p><?= get_field('resumo', $featured->ID); ?></p>
+                            <?php endif; ?>
+                            <a href="<?= get_permalink($featured->ID)?>" class="btn btn--white">Ver mais</a>
+                        <?php else: ?>
+                            <p><?= get_sub_field('b_descricao'); ?></p>
+                            <?php if(!empty(get_sub_field('b_botao'))): ?>
+                                <a href="<?= get_sub_field('b_link') ?>" target="_blank" class="btn btn--white"><?= get_sub_field('b_botao') ?></a>
+                            <?php endif; ?>
                         <?php endif; ?>
-                        <a href="<?= get_permalink($featured->ID)?>" class="btn btn--white">Ver mais</a>
                     </div>
                 </div>
                 <figure class="home__banner__item__image">
-                    <?php $image = get_field('s_destaque', $featured->ID) ?>
+                    <?php $image = get_sub_field('tipo') === 'internal' ? get_field('s_destaque', $featured->ID) : get_sub_field('b_imagem')  ?>
                     <?php if(empty(get_sub_field('video'))): ?>
-                        <a href="<?= get_permalink($featured->ID)?>">
-                            <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
-                        </a>
+                        <?php if(get_sub_field('tipo') === 'internal') : ?>
+                            <a href="<?= get_permalink($featured->ID)?>">
+                                <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= get_sub_field('b_link')?>" target="_blank">
+                                <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
+                            </a>
+                        <?php endif; ?>
                     <?php else: ?>
                         <!-- <div class="home__banner__item__image__video" data-video="<?= get_sub_field('video'); ?>">
                             <button class="home__banner__item__image__video__play" >

@@ -11,7 +11,6 @@ module.exports = {
     if (state.featured.length) {
       state.featured.addClass('owl-carousel')
       state.featured.owlCarousel({
-        dots: false,
         items: 1,
         navElement: 'button',
         navText: ["<i class='icon-arrow-purple'></i>", "<i class='icon-arrow-purple'></i>"],
@@ -26,7 +25,6 @@ module.exports = {
           769: {
             dots: false,
             nav: true,
-            autoHeight: false
           }
         }
       });

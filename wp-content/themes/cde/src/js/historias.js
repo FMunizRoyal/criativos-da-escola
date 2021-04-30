@@ -206,11 +206,11 @@ module.exports = {
     if (state.featured.length) {
       state.featured.addClass('owl-carousel')
       state.featured.owlCarousel({
-        dots: false,
         items: 1,
-        nav: true,
         navElement: 'button',
         navText: ["<i class='icon-arrow-white'></i>", "<i class='icon-arrow-white'></i>"],
+        animateIn: 'fadeIn',
+        animateOut: 'fadeOut',
         responsive: {
           0: {
             autoWidth: true,
@@ -220,8 +220,6 @@ module.exports = {
           769: {
             dots: false,
             nav: true,
-            animateIn: 'fadeIn',
-            animateOut: 'fadeOut',
           }
         }
       });

@@ -90,10 +90,10 @@ module.exports = {
           for (var x in state.params) {
             link += `${x}=${state.params[x]}&`
           }
-          let url = baseAdmin + '?page=' + pageNumber + link + '&action=loadMoreProjects';
+          let url = baseAdmin.replace(/\s/g, '') + '?page=' + pageNumber + '&' + link + '&action=loadMoreProjects';
 
           $.ajax({
-            url: url.replace(/\s/g, ''),
+            url: url,
             type: "get",
             data: {
               action: 'loadMoreProjects'
@@ -139,9 +139,9 @@ module.exports = {
           link += `${x}=${state.params[x]}&`
         }
         if (link !== '') {
-          let url = baseAdmin + '?' + link + 'action=getPostProjects'
+          let url = baseAdmin.replace(/\s/g, '') + '?' + link + 'action=getPostProjects'
           $.ajax({
-            url: url.replace(/\s/g, ''),
+            url: url,
             type: "get",
             contentType: "charset=UTF-8",
             success: (data) => {
@@ -182,9 +182,9 @@ module.exports = {
       grid: $('.base-projects__posts__grid'),
     }
     if (state.grid.length) {
-      let url = baseAdmin + '?action=getAllProject'
+      let url = baseAdmin.replace(/\s/g, '') + '?action=getAllProject'
       $.ajax({
-        url: url.replace(/\s/g, ''),
+        url: url,
         type: "get",
         contentType: "charset=UTF-8",
         success: (data) => {

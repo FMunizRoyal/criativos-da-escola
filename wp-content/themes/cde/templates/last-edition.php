@@ -78,7 +78,7 @@ if($_GET['ano']){
         'post_type' => 'edicoes-anteriores',
         'posts_per_page' => 1,     
       );
-      $posts = get_posts($args);
+      $posts = $_GET['ano'] ? $getPost : get_posts($args);
       foreach($posts as $post):
         setup_postdata($post);
       ?>

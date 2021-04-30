@@ -173,7 +173,7 @@
             <?php if(is_singular('projetos-pelo-mundo')): ?>
               <?php 
                 $args = array(
-                  'post_type' => 'post',
+                  'post_type' => 'historia',
                   'posts_per_page' => 3,
                   'exclude' => $postID,
                   'order' => 'DESC'
@@ -209,7 +209,7 @@
                 <h3>Você vai <strong>Gostar</strong></h3>
                 <?php 
                   $args = array(
-                    'post_type' => 'historia',
+                    'post_type' => 'post',
                     'posts_per_page' => 2,
                     'exclude' => $postID,
                     'order' => 'DESC'
@@ -217,7 +217,7 @@
                   $posts = get_posts($args);
                 ?>
               <?php else:?>
-                <h3>Confira <strong>também</strong></h3>
+                <h3>Você vai <strong>Gostar</strong></h3>
                 <?php 
                   $args = array(
                     'post_type' => 'historia',

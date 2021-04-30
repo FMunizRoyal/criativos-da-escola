@@ -7,7 +7,7 @@ include __DIR__ . '/inc/custom-options.php';
 
 function change_jquery() {
     wp_deregister_script( 'jquery' );
-    wp_register_script( 'jquery', 'http://code.jquery.com/jquery-1.11.1.min.js', '1.11.1' );
+    wp_register_script( 'jquery', 'https://code.jquery.com/jquery-1.12.1.min.js', '1.12.1' );
   }
   add_action( 'wp_enqueue_scripts', 'change_jquery' );
 
@@ -263,7 +263,7 @@ function getPostProjects()
 
     $url = 'https://inscricoes.criativosdaescola.com.br/api/projects/list?'.$link;
     header("Content-Type: text/html; charset=utf-8");
-    $response = file_get_contents($url);
+    $response = file_get_contents(str_replace(" ", "%20", $url));
     $response = json_decode($response);
     $posts = $response->data;
 

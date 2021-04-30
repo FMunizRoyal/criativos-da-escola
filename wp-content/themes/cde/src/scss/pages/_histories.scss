@@ -3,6 +3,9 @@
 }
 
 .histories {
+  @include media('<=small') {
+    overflow: hidden !important;
+  }
   &__featured {
     position: relative;
     @include media('<=small') {
