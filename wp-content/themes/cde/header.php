@@ -15,10 +15,10 @@
 	<meta name="twitter:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
 	<meta name="twitter:card" content="summary" />
 
-	<link rel="icon" type="image/png" sizes="32x32"
-		href="<?= get_template_directory_uri(); ?>/assets/img/favico-32x32.png">
-	<link rel="icon" type="image/png" sizes="16x16"
-		href="<?= get_template_directory_uri(); ?>/assets/img/favico-16x16.png">
+	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="32x32" />
+	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="192x192" />
+	<link rel="apple-touch-icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" />
+	<meta name="msapplication-TileImage" content="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" />
 	
 	<link rel="preconnect" href="https://fonts.gstatic.com">
 	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@
 		var baseUrl = '<?= get_template_directory_uri(); ?>';
 		var baseAdmin = '<?= admin_url('admin-ajax.php '); ?>';
 	</script>
+	<title><?= is_front_page() ? "Criativos da Escola" : 'Criativos da Escola | '.get_the_title() ?></title>
 	<?php wp_head(); ?>
 
 </head>
