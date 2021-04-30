@@ -93,7 +93,7 @@ module.exports = {
         complete: () => {
           module.exports.premiados($)
           module.exports.scroll($)
-          faq.dropdown($)
+          module.exports.dropdown($)
         },
         error: (jqXHR, textStatus, errorThrown) => {
           console.log(textStatus, errorThrown);
@@ -109,6 +109,29 @@ module.exports = {
 
       }
     });
+  },
+  dropdown: ($) => {
+    const state = {
+      dropdown: $('.awarded__list__wrapper .dropdown'),
+    };
+
+    if (state.dropdown.length) {
+      state.dropdown.each((i, el) => {
+        const scope = {
+          selected: $(el).find('.dropdown__selected'),
+          itens: $(el).find('.dropdown__list li')
+        }
+        scope.selected.click(() => {
+          $(el).toggleClass('active');
+        })
+
+        scope.itens.click((e) => {
+          $(el).removeClass('active');
+          let value = $(e.target).text()
+          scope.selected.text(value)
+        })
+      })
+    }
   },
   getAwards: ($, year) => {
     const scope = {
