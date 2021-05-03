@@ -6,14 +6,30 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-	<meta property="og:site_name" content="Criativos da Escola" />
-	<meta property="og:title" content="Criativos da Escola" />
-	<meta property="og:description" content="">
-	<meta property="og:type" content="website" />
-	<meta property="og:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
-	<meta name="twitter:title" content="Criativos da Escola" />
-	<meta name="twitter:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
-	<meta name="twitter:card" content="summary" />
+
+
+	<?php if(is_single()): ?>
+    <meta property="og:title" content="<?= get_the_title() ?>">
+    <meta property="og:url" content="<?= get_permalink() ?>">
+    <meta property="og:image" itemprop="image" content="<?= get_the_post_thumbnail_url() ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="<?= excerpt(1000); ?>">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= get_the_title() ?>">
+    <meta name="twitter:site" content="<?= get_permalink() ?>">
+    <meta name="twitter:description" content="<?= excerpt(1000); ?>">
+    <meta name="twitter:image:src" content="<?= get_the_post_thumbnail_url() ?>">
+	<?php else: ?>
+		<meta property="og:site_name" content="Criativos da Escola" />
+		<meta property="og:title" content="Criativos da Escola" />
+		<meta property="og:description" content="">
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
+		<meta name="twitter:title" content="Criativos da Escola" />
+		<meta name="twitter:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
+		<meta name="twitter:card" content="summary" />
+  <?php endif; ?>
 
 	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="32x32" />
 	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="192x192" />
