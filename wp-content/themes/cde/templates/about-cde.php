@@ -112,7 +112,7 @@ get_header();
     <div class="container">
       <div class="about-cde__faq__wrapper">
         <h2>Perguntas Frequentes</h2>
-        <p>Possui alguma dúvida? Acesse semper ex in varius consectetur.</p>
+         <p>Tem alguma dúvida? Dê uma olhada nas Perguntas Frequentes.</p>
         <a href="<?= home_url(); ?>/o-criativos/perguntas-frequentes/" class="btn btn--primary">Ir para Perguntas Frequentes</a>
       </div>
     </div>
