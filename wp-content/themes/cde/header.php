@@ -29,7 +29,7 @@
 		<meta name="twitter:title" content="Criativos da Escola" />
 		<meta name="twitter:image" content="<?= get_template_directory_uri(); ?>/assets/img/share.jpg" />
 		<meta name="twitter:card" content="summary" />
-  <?php endif; ?>
+  	<?php endif; ?>
 
 	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="32x32" />
 	<link rel="icon" href="<?= get_template_directory_uri(); ?>/assets/img/favicon.png" sizes="192x192" />
@@ -38,22 +38,32 @@
 	
 	<link rel="preconnect" href="https://fonts.gstatic.com">
 	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
- <!-- Load Facebook SDK for JavaScript -->
- <div id="fb-root"></div>
-  <script>(function(d, s, id) {
-    var js, fjs = d.getElementsByTagName(s)[0];
-    if (d.getElementById(id)) return;
-    js = d.createElement(s); js.id = id;
-    js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.6";
-    fjs.parentNode.insertBefore(js, fjs);
-  }(document, 'script', 'facebook-jssdk'));</script>
+ 
+	 <!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RT1MZQELE0"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RT1MZQELE0');
+	</script>
+
+	<!-- Load Facebook SDK for JavaScript -->
+	<div id="fb-root"></div>
+	<script>(function(d, s, id) {
+		var js, fjs = d.getElementsByTagName(s)[0];
+		if (d.getElementById(id)) return;
+		js = d.createElement(s); js.id = id;
+		js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.6";
+		fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));
+	</script>
 	<script>
 		var baseUrl = '<?= get_template_directory_uri(); ?>';
 		var baseAdmin = '<?= admin_url('admin-ajax.php '); ?>';
 	</script>
 	<title><?= is_front_page() ? "Criativos da Escola" : 'Criativos da Escola | '.get_the_title() ?></title>
 	<?php wp_head(); ?>
-
 </head>
 
 <?php
