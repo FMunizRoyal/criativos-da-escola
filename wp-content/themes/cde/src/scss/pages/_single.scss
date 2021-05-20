@@ -413,6 +413,17 @@ body.single {
           }
         }
       }
+      iframe {
+        @include media('<=small') {
+          width: 100vw;
+          margin-left: -20px !important;
+        }
+      }
+      .fb_iframe_widget {
+        margin-bottom: 40px;
+        display: flex;
+        justify-content: center;
+      }
       figure {
         margin-bottom: 40px;
         figcaption {

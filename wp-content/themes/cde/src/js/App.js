@@ -61,7 +61,7 @@ jQuery(document).ready(($) => {
     singleProject.carousel($);
     comment.carousel($);
     educationalSupport.carousel($);
-    educationalSupport.filter($);
+    // educationalSupport.filter($);
     courses.carousel($);
     search.carousel($);
     edicoesAnteriores.carousel($);
