@@ -6,7 +6,7 @@
   @include media('>small') {
     margin: 30px 0px 45px 160px;
     &--nomargin {
-      margin: 30px 0px 45px;
+      margin: 45px 0px 45px 50px;
     }
   }
   li {
