@@ -3,13 +3,15 @@
   $noticias = get_posts(array(
     's' => $_GET['s'],
     'post_type' => 'post',
-    'order' => 'DESC'
+    'order' => 'DESC',
+    'posts_per_page' => -1
   ));
 
   $historias = get_posts(array(
     's' => $_GET['s'],
     'post_type' => 'historia',
-    'order' => 'DESC'
+    'order' => 'DESC',
+    'posts_per_page' => -1
   ));
 
   $url = 'https://inscricoes.criativosdaescola.com.br/api/projects/list?search='.$_GET['s'];
@@ -24,7 +26,8 @@
   $others = get_posts(array(
     's' => $_GET['s'],
     'post_type' => array('criativos-indica', 'projetos-pelo-mundo', 'page'),
-    'order' => 'DESC'
+    'order' => 'DESC',
+    'posts_per_page' => -1
   ));  
 
   $total = count($arrIds) + count($posts) + count($others);
