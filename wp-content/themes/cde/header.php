@@ -6,12 +6,10 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-
-
 	<?php if(is_single()): ?>
     <meta property="og:title" content="<?= get_the_title() ?>">
     <meta property="og:url" content="<?= get_permalink() ?>">
-    <meta property="og:image" itemprop="image" content="<?= get_the_post_thumbnail_url() ?>">
+    <meta property="og:image" itemprop="image" content="<?php $image = get_field('s_destaque'); if(!empty($image)) { echo $image['url']; } else { get_the_post_thumbnail_url(); } ?>">
     <meta property="og:type" content="website">
     <meta property="og:description" content="<?= excerpt(1000); ?>">
 
