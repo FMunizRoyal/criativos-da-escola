@@ -89,7 +89,7 @@ $etapaEnsino = get_terms(
               <section class="educational-support__materials__list__item">
                 <figure>
                   <?php $image = get_sub_field('imagem'); ?>
-                  <img src="<?= $image['sizes']['medium'] ?>" alt="<?= $image['alt'] ?>" >
+                  <img src="<?= $image['sizes']['large'] ?>" alt="<?= $image['alt'] ?>" >
                 </figure>
                 <div class="educational-support__materials__list__item__content">
                   <h3><?= get_sub_field('titulo') ?></h3>

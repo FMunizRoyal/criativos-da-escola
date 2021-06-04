@@ -176,7 +176,7 @@ function getPostIndicate()
     $args_posts['post_type'] = 'criativos-indica';
     $args_posts['posts_per_page'] = 3;
     $args_posts['order_by'] = 'name';
-    $args_posts['order'] = 'ASC';
+    $args_posts['order'] = 'DESC';
     $args_posts['tax_query'] = array();
     $args_posts['tax_query']['relation'] = 'and';
     if(!empty($etapa_ensino) && $etapa_ensino !== 'all' && $etapa_ensino !== 'null'){

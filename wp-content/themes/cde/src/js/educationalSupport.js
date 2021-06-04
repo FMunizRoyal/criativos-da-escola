@@ -1,10 +1,16 @@
 module.exports = {
   init: ($) => {
+    let pageNumber = 1
     const page = $('.educational-support')
     const state = {
       wrapper: page.find('.educational-support__verbs'),
       verbs: $('.educational-support__verbs__list'),
-      itens: page.find('.educational-support__verbs__list__item')
+      itens: page.find('.educational-support__verbs__list__item'),
+      params: [],
+      btnClear: page.find('[data-clear]'),
+      btnLoad: page.find('[data-loadmore]'),
+      filters: page.find('[data-filter]'),
+      postContainer: page.find('.educational-support__indicate__posts'),
     }
     const url = window.location.search.substring(6)
     if (url && page.length) {
@@ -16,6 +22,17 @@ module.exports = {
       }, 1000)
     }
 
+    filter();
+    getLoad()
+
+    state.btnClear.click((e) => {
+      e.preventDefault()
+      state.filters.select2('val', '[]');
+      state.params = []
+      pageNumber = 1
+      getPosts()
+    })
+
     function getIndex() {
       let key = 0;
       state.itens.each((index, item) => {
@@ -24,6 +41,96 @@ module.exports = {
         }
       })
       return key
+    }
+
+    function filter() {
+      state.filters.change((e) => {
+        let link = ""
+        let value = $(e.target).val()
+        let slug = $(e.target).data('filter')
+        state.params[slug] = value
+        pageNumber = 1
+
+        for (var x in state.params) {
+          link += `${x}=${state.params[x]}&`
+        }
+        if (value !== null) {
+          getPosts()
+        }
+      })
+    }
+
+    function getPosts() {
+      let url = ''
+      let linkParams = ''
+      for (var x in state.params) {
+        linkParams += `${x}=${state.params[x]}&`
+      }
+      if (linkParams !== '') {
+        url = baseAdmin + '?' + linkParams + '& action=getPostIndicate'
+      } else {
+        url = baseAdmin + '?action=getPostIndicate'
+      }
+      $.ajax({
+        url: url.replace(/\s/g, ''),
+        type: "get",
+        contentType: "charset=UTF-8",
+        success: (data) => {
+          let $data = $(data);
+          if ($data.length) {
+            state.postContainer.html($data);
+            if ($data.length >= 3) {
+              state.btnLoad.show()
+            } else {
+              state.btnLoad.hide()
+            }
+          } else {
+            state.postContainer.html('<p class="empty">Nenhum projeto encontrado</p>');
+            state.btnLoad.hide()
+          }
+        },
+        error: (jqXHR, textStatus, errorThrown) => {
+          console.log(textStatus, errorThrown);
+        }
+      });
+    }
+
+    function getLoad() {
+      state.btnLoad.click((e) => {
+        e.preventDefault();
+        pageNumber = pageNumber + 1;
+        let url = ''
+        let link = ''
+        for (var x in state.params) {
+          link += `${x}=${state.params[x]}&`
+        }
+
+        if (link !== '') {
+          url = baseAdmin + '?pageNumber=' + pageNumber + '&' + link + '& action=getPostIndicate'
+        } else {
+          url = baseAdmin + '?pageNumber=' + pageNumber + '&action=getPostIndicate'
+        }
+        $.ajax({
+          url: url.replace(/\s/g, ''),
+          type: "get",
+          success: function success(data) {
+            var $data = $(data);
+            if ($data.length) {
+              state.postContainer.append($data);
+              if ($data.length < 3) {
+                state.btnLoad.hide()
+              } else {
+                state.btnLoad.show()
+              }
+            } else {
+              state.btnLoad.hide()
+            }
+          },
+          error: function error(jqXHR, textStatus, errorThrown) {
+            console.log(textStatus, errorThrown);
+          }
+        });
+      })
     }
   },
   carousel: ($) => {
@@ -57,100 +164,4 @@ module.exports = {
       });
     }
   },
-  filter: ($) => {
-    let pageNumber = 1
-    const page = $('.educational-support')
-    const state = {
-
-      postContainer: page.find('.educational-support__indicate__posts'),
-      btnClear: page.find('[data-clear]'),
-      filters: page.find('[data-filter]'),
-      params: [],
-      grid: $('.educational-support__indicate__posts'),
-      btnLoad: $('.educational-support__indicate__loadmore a'),
-    }
-
-    getLoad('')
-
-    state.filters.change((e) => {
-      let link = ""
-      let value = $(e.target).val()
-      let slug = $(e.target).data('filter')
-      state.params[slug] = value
-
-      for (var x in state.params) {
-        link += `${x}=${state.params[x]}&`
-      }
-      if (value !== null) {
-        getPosts(link)
-        getLoad(link)
-      }
-
-    })
-
-    function getPosts(link) {
-      let url = ''
-      if (link !== '') {
-        url = baseAdmin + '?' + link + '& action=getPostIndicate'
-      } else {
-        url = baseAdmin + '?action=getPostIndicate'
-      }
-      $.ajax({
-        url: url.replace(/\s/g, ''),
-        type: "get",
-        contentType: "charset=UTF-8",
-        success: (data) => {
-          let $data = $(data);
-          if ($data.length) {
-            state.postContainer.html($data);
-          } else {
-            state.postContainer.html('<p class="empty">Nenhum projeto encontrado</p>');
-          }
-        },
-        error: (jqXHR, textStatus, errorThrown) => {
-          console.log(textStatus, errorThrown);
-        }
-      });
-    }
-    state.btnClear.click((e) => {
-      e.preventDefault()
-      state.filters.select2('val', '[]');
-      pageNumber = 0
-
-      getPosts('')
-    })
-
-
-    function getLoad(link) {
-      state.btnLoad.click((e) => {
-        e.preventDefault();
-        pageNumber = pageNumber + 1;
-        let url = ''
-        if (link !== '') {
-          url = baseAdmin + '?pageNumber=' + pageNumber + '&' + link + '& action=getPostIndicate'
-        } else {
-          url = baseAdmin + '?pageNumber=' + pageNumber + '&action=getPostIndicate'
-        }
-
-        $.ajax({
-          url: url.replace(/\s/g, ''),
-          type: "get",
-          success: function success(data) {
-            var $data = $(data);
-            if ($data.length) {
-              state.grid.append($data);
-              if ($data.length < 3) {
-                state.btnLoad.hide()
-              }
-            } else {
-              state.btnLoad.hide()
-            }
-          },
-          error: function error(jqXHR, textStatus, errorThrown) {
-            console.log(textStatus, errorThrown);
-          }
-        });
-      })
-    }
-  }
 }

@@ -150,7 +150,7 @@ module.exports = {
         state.params = []
         let selects = page.find('select')
         let options = page.find('select').find(':selected')
-        pageNumber = 0
+        pageNumber = 1
         page.find('#search').val('')
         if (options.length) {
           selects.select2('val', '[]');
