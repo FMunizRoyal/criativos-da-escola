@@ -99,11 +99,14 @@ module.exports = {
               action: 'loadMoreProjects'
             },
             success: function success(data) {
+              $("html, body").animate({ scrollTop: state.grid.offset().top + state.grid.height() }, "slow");
               var $data = $(data);
               if ($data.length) {
                 state.grid.append($data);
                 if ($data.length < 9) {
                   state.btnLoad.hide()
+                } else {
+                  state.btnLoad.show()
                 }
               } else {
                 state.btnLoad.hide()
@@ -145,12 +148,15 @@ module.exports = {
             type: "get",
             contentType: "charset=UTF-8",
             success: (data) => {
+              pageNumber = 1
               let $data = $(data);
               if ($data.length) {
                 state.grid.html($data);
                 modal.init($);
                 if ($data.length < 9) {
                   state.btnLoad.hide()
+                } else {
+                  state.btnLoad.show()
                 }
               } else {
                 state.grid.html('<p class="empty">Nenhum projeto encontrado</p>');
@@ -168,6 +174,8 @@ module.exports = {
     function clear() {
       let btnClear = $('[data-clear]');
       btnClear.click((e) => {
+        pageNumber = 1
+        state.btnLoad.show()
         e.preventDefault()
         let selects = page.find('select')
         page.find('#search').val('')

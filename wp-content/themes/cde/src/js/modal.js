@@ -139,9 +139,17 @@ module.exports = {
             ajax: {
               url: `${stage.url}/cities?state=${$(e.target).val()}`,
               dataType: 'json',
-              processResults: (data) => {
+              delay: 250,
+              minimumInputLength: 1,
+              data: (params) => {
+                var queryParameters = {
+                  term: params.term
+                }
+                return queryParameters;
+              },
+              processResults: (data, params) => {
                 return {
-                  results: formatResult(data.cities)
+                  results: filter(formatResult(data.cities), params.term)
                 };
               },
               cache: true
@@ -159,6 +167,14 @@ module.exports = {
           })
         })
         return newArr
+      }
+
+      function filter(arr, params) {
+        if (params) {
+          return arr.filter((obj) => obj.text.toLowerCase().includes(params.toLowerCase()))
+        } else {
+          return arr
+        }
       }
     }
 

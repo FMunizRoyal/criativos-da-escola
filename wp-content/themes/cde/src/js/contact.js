@@ -20,11 +20,11 @@ module.exports = {
         })
       })
 
-      state.form.submit((e) => {
-        e.preventDefault()
+      if (state.form.hasClass('sent')) {
+        // e.preventDefault()
         state.modal.addClass('active')
         state.modalMsg.text('Sua mensagem foi enviada com sucesso!')
-      })
+      };
 
       state.modalClose.click((e) => {
         e.preventDefault()
