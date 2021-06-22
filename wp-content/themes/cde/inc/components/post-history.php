@@ -8,7 +8,7 @@
     <a href="<?= get_permalink($post->ID); ?>">
         <figure>
             <img src="<?= get_the_post_thumbnail_url($post->ID); ?>" alt="">
-            <?php if(!empty($status)): ?>
+            <?php if(!empty($status) && $status->name != "Inscrito"): ?>
             <figcaption>
                 <?php $icone = get_field('icone', $status->taxonomy . '_' . $status->term_id); ?>
                 <img src="<?= $icone['url'] ?>" alt="<?= $status->name; ?>">
