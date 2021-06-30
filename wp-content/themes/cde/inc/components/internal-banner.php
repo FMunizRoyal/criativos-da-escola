@@ -49,7 +49,9 @@
     </div>
   </div>
   <div class="internal-banner__bg">
-    <?php $internalBanner = get_field('b_imagem') ?>
+    <?php 
+      $internalBanner = (is_singular('post') || is_singular('historia')) && get_field('b_singleImagem', $page->ID) ? get_field('b_singleImagem',$page->ID) : get_field('b_imagem');
+    ?>
     <img src="<?= $internalBanner['url'] ?>" alt="<?= $internalBanner['alt'] ?>" >
   </div>
 </section>

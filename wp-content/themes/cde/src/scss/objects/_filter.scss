@@ -16,6 +16,16 @@
       }
     }
   }
+  .container {
+    &::after {
+      content: 'Para cada nova busca, clique na opção "Limpar Filtro"';
+      display: block;
+      flex: 1 0 100%;
+      margin-top: 15px;
+      font-size: 14px;
+      font-style: italic;
+    }
+  }
   &__wrapper {
     display: flex;
     flex-wrap: wrap;

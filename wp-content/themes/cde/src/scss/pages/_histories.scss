@@ -135,6 +135,7 @@
           }
           img {
             @extend %imgcover;
+            object-fit: contain;
           }
         }
       }

@@ -162,7 +162,7 @@ body.single {
       }
     }
     figure {
-      height: 400px;
+      height: auto;
       @include media('<=small') {
         width: 100vw;
         height: 280px;
@@ -333,7 +333,8 @@ body.single {
       h3,
       h4,
       h5,
-      h6 {
+      h6,
+      p em strong {
         font-size: 26px;
         line-height: 28px;
         font-weight: 900;
@@ -344,6 +345,13 @@ body.single {
         strong {
           font-weight: 900;
         }
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
         &::after {
           content: '';
           height: 2px;
@@ -361,7 +369,7 @@ body.single {
         line-height: 28px;
         @include media('>small') {
           max-width: 534px;
-          margin: 0px auto 40px;
+          margin: 0px auto 30px;
         }
       }
       ul,

@@ -5,7 +5,7 @@
     $imagem = block_field('imagem', $echo = false);
     $video = block_field('video', $echo = false);
     $lado = block_field('lado', $echo = false);
-    $cor = empty(block_field('cor-destaque', $echo = false)) ? 'transparent' : block_field('cor-destaque', $echo = false);
+    $cor = empty( block_field('cor-destaque', $echo = false)) ? 'transparent' : block_field('cor-destaque', $echo = false);
     $aspas = empty(block_field('cor-aspas', $echo = false)) ? 'transparent' : block_field('cor-aspas', $echo = false);
     $linha = empty( block_field('cor-linha-destaque', $echo = false)) ? 'transparent' : block_field('cor-linha-destaque', $echo = false);
 ?>

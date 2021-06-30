@@ -8,7 +8,19 @@ $awardeds = get_posts(array(
   'include' => $idsAwardeds,
 ));
 
-$firstAwarded =  $awardeds[0]->ID;
+
+if($_GET['ano']){
+  $getArgs = array(
+    'post_type' => 'premiado',
+    'posts_per_page' => 1,     
+    'meta_key'		=> 'p_ano',
+    'meta_value'	=> $_GET['ano']
+  );
+  $getPost = get_posts($getArgs);
+  $firstAwarded =  $getPost[0]->ID;
+}else{
+  $firstAwarded =  $awardeds[0]->ID;
+}
 
 ?>
 
@@ -20,7 +32,9 @@ $firstAwarded =  $awardeds[0]->ID;
     <section class="awarded__nav">
       <p class="title"><strong>Selecione o ano desejado</strong></p>
       <div class="dropdown">
-        <p class="dropdown__selected"><?=get_field('p_ano', $firstAwarded ); ?></p>
+        <p class="dropdown__selected">
+          <?= $_GET['ano'] ? get_field('p_ano', $getPost[0]->ID)  : get_field('p_ano', $firstAwarded ); ?>
+        </p>
         <ul class="dropdown__list">
           <?php  
             $i = 0;
@@ -46,7 +60,7 @@ $firstAwarded =  $awardeds[0]->ID;
         'include' => $awardeds[0]->ID,
         'posts_per_page' => 1,    
       );
-      $posts = get_posts($args);
+      $posts = $_GET['ano'] ? $getPost : get_posts($args);
       foreach($posts as $post):
         setup_postdata($post);
     ?>

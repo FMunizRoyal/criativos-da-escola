@@ -150,6 +150,9 @@ module.exports = {
             success: (data) => {
               pageNumber = 1
               let $data = $(data);
+              let url_string = window.location.href
+              let getUrl = new URL(url_string);
+              let newUrl = `${getUrl.origin}${getUrl.pathname}?${link.slice(0, -1)}`
               if ($data.length) {
                 state.grid.html($data);
                 modal.init($);
@@ -161,6 +164,10 @@ module.exports = {
               } else {
                 state.grid.html('<p class="empty">Nenhum projeto encontrado</p>');
                 state.btnLoad.hide()
+              }
+
+              if (window.history.replaceState) {
+                window.history.replaceState('Change Link', "Criativos da Escola | Banco de Projetos", newUrl);
               }
             },
             error: (jqXHR, textStatus, errorThrown) => {
@@ -181,6 +188,14 @@ module.exports = {
         page.find('#search').val('')
         selects.select2('val', '[]');
         state.params = [];
+
+        let url_string = window.location.href
+        let getUrl = new URL(url_string);
+        let newUrl = `${getUrl.origin}${getUrl.pathname}`
+        if (window.history.replaceState) {
+          window.history.replaceState('Change Link', "Criativos da Escola | Banco de Projetos", newUrl);
+        }
+
         module.exports.project($)
       })
     }
@@ -188,24 +203,56 @@ module.exports = {
   project: ($) => {
     const state = {
       grid: $('.base-projects__posts__grid'),
+      btnLoad: $('.base-projects__posts__grid__loadmore a'),
     }
+
+    let url_string = window.location.href
+    let url = new URL(url_string);
+    let search = url.search
     if (state.grid.length) {
-      let url = baseAdmin.replace(/\s/g, '') + '?action=getAllProject'
-      $.ajax({
-        url: url,
-        type: "get",
-        contentType: "charset=UTF-8",
-        success: (data) => {
-          let $data = $(data);
-          if ($data.length) {
-            state.grid.html($data);
-            modal.init($);
+      if (!!search) {
+        let url = `${baseAdmin.replace(/\s/g, '')}${search} & action=getPostProjects`
+
+        $.ajax({
+          url: url,
+          type: "get",
+          contentType: "charset=UTF-8",
+          success: (data) => {
+            let $data = $(data);
+            if ($data.length) {
+              state.grid.html($data);
+              modal.init($);
+            }
+          },
+          error: (jqXHR, textStatus, errorThrown) => {
+            console.log(textStatus, errorThrown);
           }
-        },
-        error: (jqXHR, textStatus, errorThrown) => {
-          console.log(textStatus, errorThrown);
-        }
-      });
+        });
+      } else {
+        let url = baseAdmin.replace(/\s/g, '') + '?action=getAllProject'
+        $.ajax({
+          url: url,
+          type: "get",
+          contentType: "charset=UTF-8",
+          success: (data) => {
+            let $data = $(data);
+            if ($data.length) {
+              state.grid.append($data);
+              if ($data.length < 9) {
+                state.btnLoad.hide()
+              } else {
+                state.btnLoad.show()
+              }
+            } else {
+              state.btnLoad.hide()
+            }
+          },
+          error: (jqXHR, textStatus, errorThrown) => {
+            console.log(textStatus, errorThrown);
+          }
+        });
+
+      }
 
     }
   },
