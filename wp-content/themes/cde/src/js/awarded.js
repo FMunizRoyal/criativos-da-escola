@@ -77,6 +77,11 @@ module.exports = {
   api: ($) => {
     let itens = $('[data-awarded]')
     itens.click((e) => {
+
+      let queryParams = new URLSearchParams(window.location.search);
+      queryParams.set("ano", $(e.target).data('year'));
+      history.pushState(null, null, "?" + queryParams.toString());
+
       module.exports.getAwards($, $(e.target).data('year'))
       let url = baseAdmin + '?year=' + $(e.target).data('awarded') + '& action=getAwardPost'
 
