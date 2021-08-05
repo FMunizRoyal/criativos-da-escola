@@ -50,7 +50,7 @@
   </div>
   <div class="internal-banner__bg">
     <?php 
-      $internalBanner = (is_singular('post') || is_singular('historia')) && get_field('b_singleImagem', $page->ID) ? get_field('b_singleImagem',$page->ID) : get_field('b_imagem');
+      $internalBanner = (is_singular('post') || is_singular('historia')) && get_field('b_imagem') ? get_field('b_imagem') : get_field('b_imagem', $page->ID);
     ?>
     <img src="<?= $internalBanner['url'] ?>" alt="<?= $internalBanner['alt'] ?>" >
   </div>
