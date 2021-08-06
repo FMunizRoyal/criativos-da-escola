@@ -6,8 +6,8 @@ module.exports = {
       btn: $('.cookies__btn'),
     };
 
-    if (getCookie('cde-cookies')) {
-      state.main.hide();
+    if (!getCookie('cde-cookies')) {
+      state.main.show();
     }
 
     state.btn.click((event) => {

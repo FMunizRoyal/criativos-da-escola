@@ -14,7 +14,7 @@ function change_jquery() {
 # BASE CONFIGS
 function theme_scripts()
 {
-    wp_enqueue_style('main-style', get_stylesheet_uri(), array(), '1.2', 'all');
+    wp_enqueue_style('main-style', get_stylesheet_uri(), array(), '1.3', 'all');
     wp_enqueue_script('main-script', get_template_directory_uri() . '/assets/js/scripts.combined.js', array('jquery'), '1.1', false);
 
     wp_enqueue_script( 'waypoints' );
