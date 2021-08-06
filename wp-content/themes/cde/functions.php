@@ -491,3 +491,18 @@ function excerpt($limit) {
     $excerpt = preg_replace('`\[[^\]]*\]`','',$excerpt);
     return $excerpt;
   }
+
+add_action('admin_head', 'customAdmin');
+
+function customAdmin() {
+  echo '<style>
+    .editor-styles-wrapper .comment__svgs{
+		display: none;
+	}
+    .editor-styles-wrapper .comment__list{
+        font-weight: 700;
+        font-size: 20px;
+        padding: 0 40px;
+	}
+  </style>';
+}
