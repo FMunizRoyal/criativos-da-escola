@@ -31,11 +31,15 @@ module.exports = {
     search: ($) => {
         const state = {
             btn: $('.header__topbar__wrapper .search button'),
-            search: $('.header__topbar__wrapper .search')
+            search: $('.header__topbar__wrapper .search'),
+            input: $('.header__topbar__wrapper .search input'),
         };
 
         state.btn.click((e) => {
             e.preventDefault();
+            if (state.search.hasClass('active') && state.input.val() !== '') {
+                state.search.submit()
+            }
             state.search.toggleClass('active')
         })
 

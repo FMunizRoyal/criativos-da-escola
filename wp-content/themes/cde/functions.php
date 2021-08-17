@@ -14,7 +14,7 @@ function change_jquery() {
 # BASE CONFIGS
 function theme_scripts()
 {
-    wp_enqueue_style('main-style', get_stylesheet_uri(), array(), '1.2', 'all');
+    wp_enqueue_style('main-style', get_stylesheet_uri(), array(), '1.3', 'all');
     wp_enqueue_script('main-script', get_template_directory_uri() . '/assets/js/scripts.combined.js', array('jquery'), '1.1', false);
 
     wp_enqueue_script( 'waypoints' );
@@ -491,3 +491,18 @@ function excerpt($limit) {
     $excerpt = preg_replace('`\[[^\]]*\]`','',$excerpt);
     return $excerpt;
   }
+
+add_action('admin_head', 'customAdmin');
+
+function customAdmin() {
+  echo '<style>
+    .editor-styles-wrapper .comment__svgs{
+		display: none;
+	}
+    .editor-styles-wrapper .comment__list{
+        font-weight: 700;
+        font-size: 20px;
+        padding: 0 40px;
+	}
+  </style>';
+}
