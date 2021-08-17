@@ -7,9 +7,7 @@ module.exports = {
       btn: $('[data-modal]'),
       url: 'https://inscricoes.criativosdaescola.com.br/api'
     }
-
     if (stage.modal.length) {
-
       stage.btn.click((e) => {
         e.preventDefault();
         let id = $(e.target).data('modal')

@@ -221,8 +221,10 @@ module.exports = {
             let $data = $(data);
             if ($data.length) {
               state.grid.html($data);
-              modal.init($);
             }
+          },
+          complete: () => {
+            console.log('projects completed')
           },
           error: (jqXHR, textStatus, errorThrown) => {
             console.log(textStatus, errorThrown);
@@ -246,6 +248,9 @@ module.exports = {
             } else {
               state.btnLoad.hide()
             }
+          },
+          complete: () => {
+            modal.init($);
           },
           error: (jqXHR, textStatus, errorThrown) => {
             console.log(textStatus, errorThrown);
