@@ -9,7 +9,8 @@
 
     <div class="modal__message">
       <h2>Sua mensagem foi enviada com sucesso!</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam quis enim metus. Aliquam malesuada mollis erat quis iaculis. Curabitur neque nisl, tincidunt vitae dignissim pharetra, eleifend vel leo. Nunc id neque eleifend, laoreet purus id, gravida neque. Nullam ante felis, facilisis non tristique quis, volutpat ac ipsum.</p>
+      <p>Essa é uma ferramenta que faz uma ponte entre você (que nos autorizou a passar os contatos para o grupo) e as(os) estudantes que estão transformando suas realidades!
+<span>Ficamos muito felizes com essa conexão e esperamos que o grupo possa retornar seu contato para que outras histórias de mudança possam ocorrer por todo o país!!</span></p>
       <button class="btn btn--primary btn-close">Fechar</button>
     </div>
     <div class="modal__text">
