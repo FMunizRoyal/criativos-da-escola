@@ -6,6 +6,11 @@
       margin-top: 100px;
     }
   }
+  .comment__list__item__text__aspas {
+    @include media('>small') {
+      left: -50px;
+    }
+  }
 }
 
 .courses {
