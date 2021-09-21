@@ -77,7 +77,7 @@
           @include media('>small') {
             font-size: 200px;
             top: -100px;
-            left: 30px;
+            left: -50px;
           }
         }
         p {
@@ -248,5 +248,8 @@
 .single {
   .comment__list__item__text__aspas {
     display: block;
+    @include media('>small') {
+      left: 50px;
+    }
   }
 }
