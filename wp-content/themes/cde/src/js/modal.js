@@ -9,6 +9,7 @@ module.exports = {
     }
     if (stage.modal.length) {
       stage.btn.click((e) => {
+        e.stopImmediatePropagation();
         e.preventDefault();
         let id = $(e.target).data('modal')
         const scope = {
@@ -93,19 +94,16 @@ module.exports = {
 
         scope.btnSubmit.click((e) => {
           e.preventDefault()
+          e.stopImmediatePropagation();
           if (scope.form.valid()) {
             var url = `${stage.url}/projects/${scope.id}/connect`;
-
             $.ajax({
               type: "POST",
               url: url,
               dataType: 'json',
               contentType: "application/json",
               data: JSON.stringify(payload()),
-              success: function (data) {
-                // var obj = JSON.parse(data);
-                console.log(`enviado: ${data}`)
-
+              success: function () {
                 scope.wrapper.addClass('modal__wrapper--message')
               },
               error: function (data) {

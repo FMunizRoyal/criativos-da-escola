@@ -152,6 +152,7 @@
     }
     &__wrapper {
       display: block;
+      max-width: 536px;
       @include media('>small') {
         display: flex;
         flex-wrap: wrap;
