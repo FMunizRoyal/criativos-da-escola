@@ -24,7 +24,8 @@ $ods = get_terms(
 
   <div class="container">
     <section class="btc-nav">
-      <p class="title"><strong><?= __('Selecione o idioma desejado', 'criativos') ?></strong></p>
+      <p class="title">Idioma / Language</strong></p>
+      <!-- <p class="title"><strong><?= __('Selecione o idioma desejado', 'criativos') ?></strong></p> -->
       <div class="dropdown">
         <p class="dropdown__selected">
           <?= getLang(ICL_LANGUAGE_CODE) ?>
