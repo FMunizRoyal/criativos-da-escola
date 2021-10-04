@@ -23,6 +23,7 @@ var search = require('./search');
 var awarded = require('./awarded');
 var api = require('./api');
 var contact = require('./contact');
+var btc = require('./btc');
 var cookie = require('./cookie');
 
 jQuery(document).ready(($) => {
@@ -48,6 +49,8 @@ jQuery(document).ready(($) => {
     contact.init($);
     educationalSupport.init($);
     awarded.init($);
+    btc.init($);
+    btc.like($);
 
     home.carousel($);
     criativos.carousel($);
@@ -61,6 +64,7 @@ jQuery(document).ready(($) => {
     singleProject.carousel($);
     comment.carousel($);
     educationalSupport.carousel($);
+    btc.carousel($);
     // educationalSupport.filter($);
     courses.carousel($);
     search.carousel($);

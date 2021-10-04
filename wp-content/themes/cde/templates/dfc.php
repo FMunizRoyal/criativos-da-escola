@@ -20,8 +20,13 @@ get_header();
           ?>
         </div>
         <div class="dfc__content__button">
-            <h2>Saiba mais sobre o Criativos da Escola</h2>
-            <a href="/o-criativos/" class="btn btn--secondary">Clique aqui</a>
+            <figure>
+              <?php $image = get_field('btc_logo') ?>
+              <img src="<?= $image['url']?>" alt="<?= $image['alt'] ?>" >
+            </figure>
+            <?php if(get_field('btc_link')):?>
+              <a href="<?= get_field('btc_link')['url']; ?>" class="btn btn--secondary"><?= get_field('btc_link')['title']; ?></a>
+            <?php endif ?>
         </div>
       </div>
     </div>

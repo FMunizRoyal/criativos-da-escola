@@ -1,4 +1,5 @@
 <?php global $post; ?>
+<?php if(ICL_LANGUAGE_CODE == 'pt-br'): ?>
 <div class="container">
   <ul class="breadcumb <?= is_page_template('templates/single-project.php') ? 'breadcumb--nomargin' : '' ?>">
     <li><a href="<?= home_url(); ?>">Home</a></li>
@@ -35,3 +36,4 @@
     <?php endif; ?>
   </ul>
 </div>
+<?php endif; ?>

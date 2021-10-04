@@ -75,6 +75,54 @@ function my_posts_where( $where ) {
 
 add_filter('posts_where', 'my_posts_where');
 
+function getPostBTC()
+{
+    $page = (isset($_REQUEST['pageNumber'])) ? $_REQUEST['pageNumber'] : 0;
+    $ods = $_REQUEST['ods'];
+    $pais = $_REQUEST['pais'];
+    $search = $_REQUEST['s'];
+    header("Content-Type: text/html; charset=utf-8");
+    global $posts;
+    $args_posts = array();
+    if(!empty($search)){
+        $args_posts['s'] = $search;
+    }   
+    $args_posts['paged'] = $page;
+    $args_posts['post_type'] = 'btc';
+    $args_posts['posts_per_page'] = 4;
+    $args_posts['orderby'] = 'ID';
+    $args_posts['order'] = 'DESC';
+    $args_posts['tax_query'] = array();
+    $args_posts['tax_query']['relation'] = 'and';
+
+    if(!empty($ods) && $ods !== 'null'){
+        $args_posts['tax_query'][1] = array();
+        $args_posts['tax_query'][1]['taxonomy'] = 'ods';
+        $args_posts['tax_query'][1]['field'] = 'id';
+        $args_posts['tax_query'][1]['terms'] = $ods;
+    }
+    if(!empty($pais) && $pais !== 'null'){
+        $args_posts['tax_query'][1] = array();
+        $args_posts['tax_query'][1]['taxonomy'] = 'paises';
+        $args_posts['tax_query'][1]['field'] = 'id';
+        $args_posts['tax_query'][1]['terms'] = $pais;
+    }
+
+    // echo var_dump($args_posts);
+    $posts =  new WP_Query($args_posts);
+    if ($posts->have_posts()) {
+        while ($posts->have_posts()) {
+            $posts->the_post();
+            global $post;
+            include(locate_template('/inc/components/post-btc.php'));
+        }
+    }
+    wp_reset_postdata();
+    die();
+}
+add_action('wp_ajax_getPostBTC', 'getPostBTC');
+add_action('wp_ajax_nopriv_getPostBTC', 'getPostBTC');
+
 function getPostHistories()
 {
     $page = (isset($_REQUEST['pageNumber'])) ? $_REQUEST['pageNumber'] : 0;
@@ -505,4 +553,32 @@ function customAdmin() {
         padding: 0 40px;
 	}
   </style>';
+}
+
+function getLang($lang){
+    if(ICL_LANGUAGE_CODE === 'pt-br'){
+        if($lang === 'pt-br'){
+            return 'Português';
+        }else if($lang === 'en'){
+            return 'Inglês';
+        }else if($lang === 'es'){
+            return 'Espanhol';
+        }
+    }else if(ICL_LANGUAGE_CODE === 'en'){
+        if($lang === 'pt-br'){
+            return 'Portuguese';
+        }else if($lang === 'en'){
+            return 'English';
+        }else if($lang === 'es'){
+            return 'Spanish';
+        }
+    }else if(ICL_LANGUAGE_CODE === 'es'){
+        if($lang === 'pt-br'){
+            return 'Portugués';
+        }else if($lang === 'en'){
+            return 'Inglés';
+        }else if($lang === 'es'){
+            return 'Español';
+        }
+    }
 }

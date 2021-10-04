@@ -23,8 +23,8 @@
       }
     }
     &__button {
-      text-align: right;
-      padding-top: 72px;
+      text-align: center;
+      padding-top: 30px;
       position: relative;
       @include media('<=small') {
         padding-top: initial;
@@ -52,6 +52,24 @@
           font-size: 40px;
           line-height: 62px;
           margin-bottom: 30px;
+        }
+      }
+      figure {
+        margin-bottom: 31px;
+        @include media('>small') {
+          margin-bottom: 48px;
+        }
+        img {
+          @include media('<=small') {
+            max-width: 182px;
+          }
+        }
+      }
+      a {
+        font-size: 16px;
+        @include media('>small') {
+          padding-left: 55px;
+          padding-right: 55px;
         }
       }
     }
