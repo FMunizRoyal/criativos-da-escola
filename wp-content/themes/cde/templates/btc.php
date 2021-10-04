@@ -33,21 +33,21 @@ $ods = get_terms(
         <ul class="dropdown__list">
           <?php if(ICL_LANGUAGE_CODE !== 'pt-br'): ?>
             <li>
-              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-to-change/">
+              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-the-change/">
                 Português
               </a>  
           </li>
           <?php endif; ?>
           <?php if(ICL_LANGUAGE_CODE !== 'en'): ?>
             <li>
-              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-to-change/?lang=en">
+              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-the-change/?lang=en">
                 English
               </a>  
           </li>
           <?php endif; ?>
           <?php if(ICL_LANGUAGE_CODE !== 'es'): ?>
             <li>
-              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-to-change/?lang=es">
+              <a href="<?= 'http://' . $_SERVER['HTTP_HOST'] . $uri_parts[0]; ?>/o-criativos/design-for-change/be-the-change/?lang=es">
                 Español
               </a>  
           </li>
