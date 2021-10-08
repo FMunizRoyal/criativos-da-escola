@@ -167,15 +167,18 @@ $ods = get_terms(
           $allPosts = get_posts(array(
               'post_type' => 'btc',
               'suppress_filters' => false,
+              'orderby' => 'date',
               'order' => 'DESC',
+              'post_status' => 'publish',
           ));
           $paises = get_posts(array(
-              'suppress_filters' => false,
-              'paged' => 1,
+            'paged' => 0,
+            'suppress_filters' => false,
               'post_type' => 'btc',
-              'order' => 'DESC',
-              'orderby' => 'date',
               'posts_per_page' => 4,
+              'orderby' => 'date',
+              'order' => 'DESC',
+              'post_status' => 'publish',
           ));
           foreach($paises as $post): 
             setup_postdata($post);
