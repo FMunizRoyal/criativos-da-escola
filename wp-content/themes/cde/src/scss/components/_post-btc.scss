@@ -7,6 +7,9 @@
     url('./assets/img/elements/btc/box.svg');
   background-repeat: no-repeat;
   background-position: 40% -570px, 0 calc(100% + 10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   @include media('>small') {
     background-position: 40% -570px, 0 calc(100% + 10px);
   }
