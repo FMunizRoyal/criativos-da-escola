@@ -10,11 +10,13 @@ get_header();
     <section class="about-desafio__content">
       <div class="about-desafio__content__text">
         <?= get_field('p_conteudo') ?>
-      </div>
+      </div>      
       <div class="about-desafio__content__title">
-        <h2><?= get_field('p_titulo') ?></h2>
         <?php if(!empty(get_field('p_botao'))): ?>
+          <h2><?= get_field('p_titulo') ?></h2>
           <a href="<?= get_field('p_link_botao') ?>" target="_blank" class="btn btn--secondary"><?= get_field('p_botao') ?></a>
+        <?php else: ?>
+          <h2></h2>
         <?php endif; ?>
       </div>
     </section>
