@@ -103,6 +103,7 @@ module.exports = {
               var $data = $(data);
               if ($data.length) {
                 state.grid.append($data);
+                modal.init($);
                 if ($data.length < 9) {
                   state.btnLoad.hide()
                 } else {

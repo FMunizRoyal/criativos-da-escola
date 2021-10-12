@@ -135,6 +135,7 @@ module.exports = {
           url: url.replace(/\s/g, ''),
           type: "get",
           success: function success(data) {
+            $("html, body").animate({ scrollTop: state.postContainer.offset().top + state.postContainer.height() }, "slow");
             var $data = $(data);
             if ($data.length) {
               state.postContainer.append($data);

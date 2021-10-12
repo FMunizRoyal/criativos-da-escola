@@ -88,10 +88,12 @@ function getPostBTC()
         $args_posts['s'] = $search;
     }   
     $args_posts['paged'] = $page;
+    $args_posts['suppress_filters'] = false;
     $args_posts['post_type'] = 'btc';
     $args_posts['posts_per_page'] = 4;
-    $args_posts['orderby'] = 'ID';
+    $args_posts['orderby'] = 'date';
     $args_posts['order'] = 'DESC';
+    $args_posts['post_status'] = 'publish';
     $args_posts['tax_query'] = array();
     $args_posts['tax_query']['relation'] = 'and';
 
@@ -582,3 +584,48 @@ function getLang($lang){
         }
     }
 }
+
+function hide_siteadmin() {
+  
+	if (current_user_can('contributor')) {
+
+   		remove_menu_page( 'edit.php' );
+		remove_menu_page( 'opinionstage-getting-started' );
+		remove_menu_page( 'edit.php?post_type=elementor_library' );
+		remove_menu_page( 'wpcf7' );
+		remove_menu_page( 'tools.php' );
+		remove_menu_page( 'qsm_dashboard' );
+		remove_menu_page( 'customtaxorder' );
+		remove_menu_page( 'edit.php?post_type=projetos-pelo-mundo' );
+		remove_menu_page( 'edit.php?post_type=edicoes_anteriores' );
+		remove_menu_page( 'edit.php?post_type=criativos_indica' );
+		remove_menu_page( 'edit.php?post_type=awarded' );
+		remove_menu_page( 'edit.php?post_type=historia' );
+
+	}
+}
+add_action('admin_head', 'hide_siteadmin');
+
+function remove_admin_bar_items($wp_admin_bar) {
+    if (current_user_can('contributor')) {
+
+        $wp_admin_bar->remove_node('comments');
+        $wp_admin_bar->remove_node('new-content');
+
+    }
+}
+add_action('admin_bar_menu', 'remove_admin_bar_items', 999);
+
+// This setting is saved to the database, so it might be better to run this on theme/plugin activation
+function add_theme_caps() {
+    // gets the author role
+    $role = get_role( 'contributor' );
+ 
+    // This only works, because it accesses the class instance.
+    // would allow the author to edit others' posts for current theme only
+    $role->add_cap( 'manage_categories' );
+    $role->add_cap( 'upload_files' );
+	$role->add_cap( 'publish_posts' );
+	$role->add_cap( 'read_private_pages' );
+}
+//add_action( 'admin_init', 'add_theme_caps');
