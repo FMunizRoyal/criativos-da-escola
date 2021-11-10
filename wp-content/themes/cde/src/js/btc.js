@@ -160,7 +160,7 @@ module.exports = {
   like: ($) => {
     const state = {
       likes: $('.post-btc__footer__like'),
-      url: 'http://64.225.113.228/api/projects/like'
+      url: 'https://inscricoes.criativosdaescola.com.br/api/projects/like'
     }
 
     if (state.likes.length) {
@@ -197,7 +197,7 @@ module.exports = {
       let p = $(el).find('p')
       $.ajax({
         type: "get",
-        url: `http://64.225.113.228/api/projects/like/${id}`
+        url: `https://inscricoes.criativosdaescola.com.br/api/projects/like/${id}`
       }).done(() => {
         localStorage.setItem(id, "curtido");
         p.text(parseInt(p.text()) + 1)
