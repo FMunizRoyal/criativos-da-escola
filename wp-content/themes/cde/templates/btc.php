@@ -106,7 +106,7 @@ $ods = get_terms(
                 <div>
                   <h3><?= get_sub_field('titulo'); ?></h3>
                   <?php if(get_sub_field('descricao')): ?>
-                    <p><?= get_sub_field('titulo'); ?></p>
+                    <p><?= get_sub_field('descricao'); ?></p>
                   <?php endif; ?>
                 </div>
               </div>

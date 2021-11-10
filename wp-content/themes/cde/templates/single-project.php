@@ -5,6 +5,7 @@
   $response = json_decode($response);
   $post = $response->data;
 ?>
+<meta property="og:title" content="<?= $post->title; ?>">
 
 <section class="banner-project"  id="a11y_contedoPrincipal">
   <div class="banner-project__svg">
@@ -76,9 +77,9 @@
         <div class="single-project__grid__text__share">
           <p>Compartilhe essa publicação:</p>
           <ul>
-            <li><a href=""><i class="icon-facebook"></i></a></li>
-            <li><a href=""><i class="icon-whatsapp"></i></a></li>
-            <li><a href=""><i class="icon-twitter"></i></a></li>
+            <li><a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo rawurlencode(home_url().'historias/banco-de-projetos/projeto/?code='.$post->id); ?>&quote=<?= rawurlencode($post->title) ?>" target="_blank" rel="noopener noreferrer"><i class="icon-facebook"></i></a></li>
+            <li><a href="https://wa.me/?text=<?= rawurlencode($post->title) ?> <?= rawurlencode(home_url().'historias/banco-de-projetos/projeto/?code='.$post->id)?>" target="_blank" rel="noopener noreferrer"><i class="icon-whatsapp"></i></a></li>
+            <li><a href="https://twitter.com/share?url=<?= rawurlencode(home_url().'historias/banco-de-projetos/projeto/?code='.$post->id); ?>&text=<?= rawurlencode($post->title) ?>" target="_blank" rel="noopener noreferrer"><i class="icon-twitter"></i></a></li>
           </ul>
         </div>
       </div>

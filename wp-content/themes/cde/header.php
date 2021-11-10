@@ -18,6 +18,18 @@
     <meta name="twitter:site" content="<?= get_permalink() ?>">
     <meta name="twitter:description" content="<?= excerpt(1000); ?>">
     <meta name="twitter:image:src" content="<?= get_the_post_thumbnail_url() ?>">
+	<?php elseif(is_page()): ?>
+    <meta property="og:title" content="<?= get_the_title() ?>">
+    <meta property="og:url" content="<?= get_permalink() ?>">
+    <meta property="og:image" itemprop="image" content="<?= get_the_post_thumbnail_url() ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="<?= excerpt(1000); ?>">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= get_the_title() ?>">
+    <meta name="twitter:site" content="<?= get_permalink() ?>">
+    <meta name="twitter:description" content="<?= excerpt(1000); ?>">
+    <meta name="twitter:image:src" content="<?= get_the_post_thumbnail_url() ?>">
 	<?php else: ?>
 		<meta property="og:site_name" content="Criativos da Escola" />
 		<meta property="og:title" content="Criativos da Escola" />

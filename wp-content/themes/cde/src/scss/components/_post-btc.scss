@@ -43,7 +43,7 @@
       height: 127px;
       margin-bottom: 24px;
       @include media('>small') {
-        height: 246px;
+        height: 276px;
       }
       img {
         @extend %imgcover;
