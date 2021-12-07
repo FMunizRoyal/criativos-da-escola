@@ -342,7 +342,7 @@
             object-fit: cover;
             @include media('>small') {
               object-fit: contain;
-              object-position: top;
+              object-position: center;
             }
           }
         }

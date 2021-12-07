@@ -9,7 +9,6 @@ module.exports = {
       filters: page.find('[data-filter]'),
       btnLoad: page.find('.btc-posts__loadmore a'),
       params: [],
-
     };
 
     state.form.submit((e) => {
@@ -42,13 +41,14 @@ module.exports = {
     function getPosts() {
       let url = ''
       let link = ''
+      let base = `${baseAdmin}?lang=${getUrlVars()['lang']}`;
       for (var x in state.params) {
         link += `${x}=${state.params[x]}&`
       }
       if (link !== '') {
-        url = baseAdmin + '?' + link + '& action=getPostBTC'
+        url = base + '&' + link + '& action=getPostBTC'
       } else {
-        url = baseAdmin + '?action=getPostBTC'
+        url = base + '&action=getPostBTC'
       }
       $.ajax({
         url: url.replace(/\s/g, ''),
@@ -82,7 +82,8 @@ module.exports = {
           link += `${x}=${state.params[x]}&`
         }
         if (link !== '') {
-          let url = baseAdmin + '?' + link + 'action=getPostBTC'
+          let base = `${baseAdmin}?lang=${getUrlVars()['lang']}`;
+          let url = base + '&' + link + 'action=getPostBTC'
           $.ajax({
             url: url.replace(/\s/g, ''),
             type: "get",
@@ -115,20 +116,30 @@ module.exports = {
         }
       })
     }
-
+    function getUrlVars() {
+      var vars = [], hash;
+      var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+      for (var i = 0; i < hashes.length; i++) {
+        hash = hashes[i].split('=');
+        vars.push(hash[0]);
+        vars[hash[0]] = hash[1];
+      }
+      return vars;
+    }
     function getLoad() {
       state.btnLoad.click((e) => {
         e.preventDefault();
         pageNumber = pageNumber + 1;
         let url = '';
         let link = '';
+        let base = `${baseAdmin}?lang=${getUrlVars()['lang']}`;
         for (var x in state.params) {
           link += `${x}=${state.params[x]}&`
         }
         if (link !== '') {
-          url = baseAdmin + '?pageNumber=' + pageNumber + '&' + link + '& action=getPostBTC'
+          url = base + '&pageNumber=' + pageNumber + '&' + link + '& action=getPostBTC'
         } else {
-          url = baseAdmin + '?pageNumber=' + pageNumber + '&action=getPostBTC'
+          url = base + '&pageNumber=' + pageNumber + '&action=getPostBTC'
         }
 
         $.ajax({

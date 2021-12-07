@@ -77,6 +77,8 @@ add_filter('posts_where', 'my_posts_where');
 
 function getPostBTC()
 {
+    global $sitepress;
+    $sitepress->switch_lang($_REQUEST['lang']);
     $page = (isset($_REQUEST['pageNumber'])) ? $_REQUEST['pageNumber'] : 0;
     $ods = $_REQUEST['ods'];
     $pais = $_REQUEST['pais'];
